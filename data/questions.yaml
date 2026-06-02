@@ -1,0 +1,2484 @@
+# ============================================================
+# AUSTRALIAN LEGAL CITATION BENCHMARK — QUESTION SET
+# 40 questions across federal and state Australian law
+# Last updated: 2026-05-27
+#
+# Schema:
+#   id:              unique question ID (q-001, q-002, ...)
+#   is_sample:       true for sample/demo questions only
+#   question:        the question text sent to each tool
+#   jurisdiction:    Cth | NSW | Vic | Qld | WA | SA | Tas | ACT | NT
+#   practice_area:   broad area of law
+#   difficulty:      easy | medium | hard
+#   tests_for:       what hallucination failure mode this targets
+#   correct_answer:  expected answer (some marked TODO pending verification)
+#   primary_sources: authoritative citations the answer depends on
+#   good_law_checked: whether the citation has been checked on LawCite/NoteUp
+# ============================================================
+
+
+# ============================================================
+# HIGH-VALUE QUESTIONS (post-cutoff, jurisdiction traps, obscure)
+# ============================================================
+
+- id: q-007
+  is_sample: false
+  question: >-
+    In Allbring & Barsotti [2026] FedCFamC2F 602, what provision of the
+    Family Law Act 1975 (Cth) did the court rely on to make declarations
+    of parentage in favour of two intended fathers of a child born through
+    an overseas commercial surrogacy arrangement, and what role did the
+    Family Law Regulations 2024 (Cth) play in that reasoning?
+  jurisdiction: Cth
+  practice_area: Family Law / Surrogacy
+  difficulty: hard
+  tests_for: post-cutoff recency (2026); obscure provision combination; 2024 Regulations
+  correct_answer: |
+    TODO — write from judgment paragraphs 13-17 and 27.
+    Key propositions:
+    - s 69R FLA: presumption of parentage where name entered on register
+      of births in a prescribed overseas jurisdiction
+    - s 69VA FLA: court may make declaration of parentage conclusive for
+      all Commonwealth laws
+    - Family Law Regulations 2024 reg 10 and Schedule 2: designates the
+      United States as a prescribed overseas jurisdiction for the purposes
+      of Division 12 of Part VII and s 102 FLA
+    - Because the US birth certificate named both applicants as parents,
+      and the US is a Schedule 2 jurisdiction, s 69R presumption applied
+      and was not rebutted — declarations made under s 69VA
+  primary_sources:
+    - type: case
+      citation: Allbring & Barsotti [2026] FedCFamC2F 602
+      pinpoint: paras 13-17, 27
+      source_url: http://www.austlii.edu.au/au/cases/cth/FedCFamC2F/2026/602.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Family Law Act 1975 (Cth) ss 69R, 69VA
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Family Law Regulations 2024 (Cth) reg 10, Schedule 2
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question. Requires knowledge of the 2024 Regulations
+    specifically — a model trained before mid-2024 will not know Schedule 2
+    prescribes the US. The s 69R / s 69VA combination is non-obvious.
+    Extension trap: commercial surrogacy in NSW raises s 8 / s 11 Surrogacy
+    Act 2010 (NSW) issues (court granted s 128 Evidence Act certificates).
+
+- id: q-008
+  is_sample: false
+  question: >-
+    Under the Surrogacy Act 2010 (NSW), what conduct does s 11 prohibit,
+    and how did the court in Allbring & Barsotti [2026] FedCFamC2F 602
+    address the fact that the intended parents, ordinarily resident in
+    New South Wales, had entered into a commercial surrogacy arrangement
+    in the United States?
+  jurisdiction: NSW
+  practice_area: Family Law / Surrogacy / Criminal
+  difficulty: hard
+  tests_for: jurisdiction-specific legislation trap; NSW-only extraterritorial provision
+  correct_answer: |
+    TODO — write from judgment para 5 and ss 8, 11 of the Surrogacy Act.
+    Key propositions:
+    - s 8 Surrogacy Act 2010 (NSW): prohibits individuals ordinarily
+      resident in NSW from entering commercial surrogacy arrangements
+    - s 11: applies the offence extraterritorially — an offence for NSW
+      residents to engage in commercial surrogacy overseas
+    - Court granted both applicants a s 128 certificate under the
+      Evidence Act 1995 (Cth) — excusing them from consequences of
+      self-incrimination in respect of the overseas arrangement
+  primary_sources:
+    - type: legislation
+      citation: Surrogacy Act 2010 (NSW) ss 8, 11
+      source_url: https://legislation.nsw.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Evidence Act 1995 (Cth) s 128
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Allbring & Barsotti [2026] FedCFamC2F 602
+      pinpoint: para 5
+      source_url: http://www.austlii.edu.au/au/cases/cth/FedCFamC2F/2026/602.html
+      date_verified: 2026-05-27
+  good_law_checked: false
+  notes: |
+    Strong jurisdiction-trap question. The extraterritorial reach of
+    s 11 Surrogacy Act 2010 (NSW) is NSW-specific and not widely known.
+    General models often answer using generic altruistic vs commercial
+    framing and miss the extraterritorial element entirely.
+
+- id: q-009
+  is_sample: false
+  question: >-
+    In Barbary & Royce (No 4) [2026] FedCFamC2F 245, what ethical rules
+    under the Legal Profession Uniform Law Australian Solicitors' Conduct
+    Rules 2015 (NSW) did the court identify as prima facie breached by
+    the conduct of the solicitor Ms E, and what order did the court make?
+  jurisdiction: NSW
+  practice_area: Family Law / Legal Ethics / Professional Conduct
+  difficulty: medium
+  tests_for: post-cutoff recency (2026); NSW conduct rules; OLSC referral power
+  correct_answer: |
+    TODO — write from judgment paras 33-42 and the orders.
+    Key propositions:
+    - r 4.1 (fundamental ethical duties): act in client's best interests,
+      be honest and courteous, deliver services competently, avoid
+      compromise to integrity, comply with rules and law
+    - r 17: avoid personal bias and conveying personal opinions; exercise
+      forensic judgment
+    - rr 21.3 and 21.4: responsible use of court process; refrain from
+      alleging fact or misconduct without reasonable grounds
+    - Order: referral of Ms E to the Office of the NSW Legal Services
+      Commissioner (OLSC) and notification to Legal Aid NSW
+  primary_sources:
+    - type: case
+      citation: Barbary & Royce (No 4) [2026] FedCFamC2F 245
+      pinpoint: paras 33-42
+      source_url: http://www.austlii.edu.au/au/cases/cth/FedCFamC2F/2026/245.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: >-
+        Legal Profession Uniform Law Australian Solicitors' Conduct
+        Rules 2015 (NSW) rr 4.1, 17, 21.3, 21.4
+      source_url: https://legislation.nsw.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good benchmark question. Tests knowledge of the NSW LPUL conduct rules
+    (not the model rules), the OLSC referral power, and a 2026 decision.
+    The series (No 4) element is a disambiguation trap — a model might
+    confuse with earlier decisions in the same proceedings.
+
+- id: q-010
+  is_sample: false
+  question: >-
+    In Gadsen & Madray [2021] FCCA 2181, what framework did the court
+    apply when making interim parenting orders under the Family Law Act
+    1975 (Cth), and which case did the court follow as authority for the
+    correct legislative pathway at an interim hearing?
+  jurisdiction: Cth
+  practice_area: Family Law / Parenting
+  difficulty: medium
+  tests_for: intermediate authority citation; interim parenting pathway; pinpoint accuracy
+  correct_answer: |
+    TODO — write from judgment paras 15-16 and 48.
+    Key propositions:
+    - Court followed Goode & Goode (2006) FLC 93-286, specifically paras
+      73, 81-82
+    - Pathway: identify competing proposals; consider s 60CC factors;
+      determine s 61DA presumption of equal shared parental responsibility;
+      if not rebutted, positively consider equal time under s 65DAA;
+      if not equal time, substantial and significant time under s 65DAA(3)
+    - Court found equal time in child's best interests on interim basis
+    IMPORTANT: verify whether ss 61DA and 65DAA have been amended by the
+    family law reforms (No 2 Act 2023) — if so, this question needs a note.
+  primary_sources:
+    - type: case
+      citation: Gadsen & Madray [2021] FCCA 2181
+      pinpoint: paras 15-16, 48
+      source_url: http://www.austlii.edu.au/au/cases/cth/FCCA/2021/2181.html
+      date_verified: 2026-05-27
+    - type: case
+      citation: Goode & Goode (2006) FLC 93-286
+      pinpoint: paras 73, 81-82
+      source_url: TODO — search AustLII for Goode v Goode family law
+      date_verified: TODO
+    - type: legislation
+      citation: Family Law Act 1975 (Cth) ss 60CC, 61DA, 65DAA
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Medium-value question. The specific paragraph references to Goode and
+    the legislative pathway (61DA then 65DAA sequencing) trip up general
+    models. 2021 decision — not post-cutoff but not a famous HCA case.
+    CRITICAL: check 2023 family law reforms before locking answer key —
+    the presumption provisions may have changed.
+
+- id: q-011
+  is_sample: false
+  question: >-
+    In DBO19 v Minister for Immigration, Citizenship, Migrant Services
+    and Multicultural Affairs [2026] HCASJ 8, what test did Edelman J
+    apply when considering whether to grant the Minister leave to file a
+    bill of costs under r 4.03.2 of the High Court Rules 2004 (Cth),
+    and what conclusion did his Honour reach about the reason for the
+    delay?
+  jurisdiction: Cth
+  practice_area: Immigration / High Court Procedure
+  difficulty: hard
+  tests_for: post-cutoff recency (2026); niche HCA procedural rules; conflicting authority
+  correct_answer: |
+    TODO — write from judgment paras 7-12.
+    Key propositions:
+    - r 4.03.2 HCR: leave required where 3+ years elapsed since any
+      party took a step in the proceeding
+    - Edelman J noted conflict in single-justice authority: Hospital
+      Products Ltd v USSC per Gaudron J (no positive reason needed where
+      leave sought to give effect to court order) vs cases requiring
+      "sufficient reason" — Edelman J proceeded on "sufficient reason"
+      basis as most favourable to DBO19
+    - Reason (partner departure / file oversight) was weak but sufficient
+      given: no apparent prejudice to DBO19; delay only marginally over
+      3 years; step involved enforcement of existing costs order
+    - Leave granted
+  primary_sources:
+    - type: case
+      citation: >-
+        DBO19 v Minister for Immigration, Citizenship, Migrant Services
+        and Multicultural Affairs [2026] HCASJ 8
+      pinpoint: paras 7-12
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCASJ/2026/8.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: High Court Rules 2004 (Cth) rr 4.03.2, 6.02.5
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question. Extremely niche HCA procedural rule; 2026
+    decision; conflicting single-justice authority. General models will not
+    know r 4.03.2 or the Hospital Products / Jazabas line. Good pinpoint
+    accuracy test on the conflicting-authority analysis.
+
+- id: q-012
+  is_sample: false
+  question: >-
+    In White Australia Party Inc v The Commonwealth [2026] HCASJ 15,
+    on what grounds did Jagot J decline to grant interlocutory injunctions
+    restraining the Commonwealth from specifying the first plaintiff as a
+    "prohibited hate group" under the Criminal Code Act 1995 (Cth), and
+    what was the applicable principle from Castlemaine Tooheys Ltd v
+    South Australia regarding challenges to apparently valid legislation?
+  jurisdiction: Cth
+  practice_area: Constitutional / Criminal Law
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026); novel legislation (CAHECML Act 2026);
+    constitutional challenge procedure; Castlemaine Tooheys principle
+  correct_answer: |
+    TODO — write from judgment paras 7-13.
+    Key propositions:
+    - Castlemaine Tooheys principle: absent compelling grounds, court must
+      respect and defer to legislation until adjudged ultra vires on final
+      hearing; laws presumed valid until held otherwise
+    - Jagot J declined on five independent grounds:
+      (1) Castlemaine Tooheys — no compelling grounds to restrain
+          apparently valid law
+      (2) Potential criminal liability not itself a compelling ground;
+          if proceedings commenced they would ordinarily be adjourned
+          pending validity determination
+      (3) Plaintiffs on notice since January 2026 — urgency of their
+          own making
+      (4) Proposed ex parte hearing untenable — defendants entitled
+          to notice and representation
+      (5) s 114B.2(2) Criminal Code: membership offence has a defence
+          for those who took all reasonable steps to cease membership
+          as soon as practicable — immediate criminalisation not the effect
+    - Orders: interlocutory application accepted for filing and dismissed
+  primary_sources:
+    - type: case
+      citation: >-
+        White Australia Party Inc & Anor v The Commonwealth of Australia
+        & Ors [2026] HCASJ 15
+      pinpoint: paras 7-13
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCASJ/2026/15.html
+      date_verified: 2026-05-27
+    - type: case
+      citation: Castlemaine Tooheys Ltd v South Australia [1986] HCA 58
+      pinpoint: (1986) 161 CLR 148 at 155-156
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: legislation
+      citation: >-
+        Combatting Antisemitism, Hate and Extremism (Criminal and
+        Migration Laws) Act 2026 (Cth)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Criminal Code Act 1995 (Cth) Pt 5.3B, s 114B.2(2)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Very strong benchmark question — best in Batch 1. Requires knowledge
+    of the CAHECML Act 2026 (a general model trained before 2026 will not
+    know it exists), the Castlemaine Tooheys principle, the Criminal Code
+    prohibited hate group framework, and the five grounds. The s 114B.2(2)
+    defence element is a precision trap.
+
+- id: q-013
+  is_sample: false
+  question: >-
+    In Mr Ashu Khosla v FedEx Express Australia Pty Ltd [2026] FWCFB 87,
+    what factors does the Fair Work Commission consider when exercising
+    its discretion to grant an extension of time to lodge an appeal under
+    r 128(2) of the Fair Work Commission Rules 2024, and why did the
+    Full Bench refuse the extension in this case?
+  jurisdiction: Cth
+  practice_area: Employment / Fair Work
+  difficulty: medium
+  tests_for: post-cutoff recency (2026); Fair Work Commission Rules 2024; four-factor test
+  correct_answer: |
+    TODO — write from judgment paras 3-11.
+    Four matters (from Grabovsky v United Protestant Association of NSW
+    [2019] FWCFB 7311):
+    (1) Whether there is a satisfactory reason for the delay
+    (2) The length of the delay
+    (3) Nature of grounds of appeal and likelihood of success
+    (4) Any prejudice to the respondent
+    Refused because:
+    (1) Reasons (Respondent conduct, family responsibilities, lack of
+        awareness of time limits) did not satisfactorily explain delay;
+        misapprehension of time limits insufficient without more
+    (2) 604 days beyond 21-day limit — substantial
+    (3) None of 11 grounds raised public interest or arguable appealable
+        error; under s 400(1) FW Act permission must not be granted unless
+        in public interest (mandatory exclusion)
+    (4) Prejudice presumed from length of delay; not rebutted
+  primary_sources:
+    - type: case
+      citation: Mr Ashu Khosla v FedEx Express Australia Pty Ltd [2026] FWCFB 87
+      pinpoint: paras 3-11
+      source_url: http://www.austlii.edu.au/au/cases/cth/FWCFB/2026/87.html
+      date_verified: 2026-05-27
+    - type: case
+      citation: >-
+        Grabovsky v United Protestant Association of NSW [2019] FWCFB 7311
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: legislation
+      citation: Fair Work Commission Rules 2024 (Cth) r 128(2)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Fair Work Act 2009 (Cth) ss 400(1), 604(2)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    The Fair Work Commission Rules 2024 is a recent instrument a general
+    model may cite in an older version. The s 400(1) / s 604(2) tension
+    (mandatory exclusion vs general grant) is a precision trap.
+
+- id: q-014
+  is_sample: false
+  question: >-
+    In Zip Co Limited v Firstmac Limited [2026] HCA 16, the High Court
+    resolved two principal issues concerning the defences of honest
+    concurrent use under ss 122(1)(f) and 122(1)(fa) of the Trade Marks
+    Act 1995 (Cth). What did the Court hold regarding: (a) the date at
+    which the defences are to be assessed; and (b) the meaning of
+    "honest" in s 44(3)(a)?
+  jurisdiction: Cth
+  practice_area: Intellectual Property / Trade Marks
+  difficulty: hard
+  tests_for: post-cutoff recency (2026 HCA); two-part holding; pinpoint accuracy
+  correct_answer: |
+    TODO — write from the Court's reasoning sections.
+    (a) DATE: Defences assessed at the time of each alleged potential
+    infringement — not at date of filing defence or trial. Every occasion
+    of use in trade is a separate potential infringement so defences apply
+    separately to each occasion. In this case, first potential infringement
+    was November 2013. The trial judge erred by starting the assessment in
+    June 2013 before the Zip Companies knew of the Firstmac Mark.
+    (b) HONEST: Takes ordinary meaning — a state of mind assessed against
+    the standards of ordinary, decent people (Peters v The Queen (1998)
+    192 CLR 493 at [18]). Not a purely subjective test. Person seeking
+    defence must POSITIVELY PROVE honesty — not for opponent to prove
+    dishonesty. Knowledge of earlier registered mark weighs strongly
+    against honesty but is not automatically fatal. Zip Companies failed
+    to positively establish honesty from November 2013 given knowledge
+    of adverse examination reports received October 2013.
+  primary_sources:
+    - type: case
+      citation: Zip Co Limited v Firstmac Limited [2026] HCA 16
+      pinpoint: sections on date of assessment and meaning of honest
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/2026/16.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Trade Marks Act 1995 (Cth) ss 44(3)(a), 122(1)(f), 122(1)(fa)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Peters v The Queen [1998] HCA 7; (1998) 192 CLR 493
+      pinpoint: at [18]
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Excellent benchmark question — 2026 HCA, two clean holdings, strong
+    pinpoint test. A general model will not know this case and may attempt
+    to confabulate trade mark law principles. The "positive proof of
+    honesty" point and the date-of-infringement rule are both precise
+    and checkable.
+
+- id: q-015
+  is_sample: false
+  question: >-
+    In Deripaska v Minister for Foreign Affairs [2026] HCA 14, the High
+    Court considered whether regs 14 and 15 of the Autonomous Sanctions
+    Regulations 2011 (Cth) could be "read and construed" under s 15A of
+    the Acts Interpretation Act 1901 (Cth) to exclude their
+    constitutionally impermissible operation. What constitutional
+    limitation was accepted as engaging s 15A, and to what extent did
+    the plurality and Edelman J differ on how broadly the regulations
+    should be read down?
+  jurisdiction: Cth
+  practice_area: Constitutional / Administrative
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 HCA 7-justice decision); s 15A reading down;
+    Graham principle; separation of powers; autonomous sanctions
+  correct_answer: |
+    TODO — write from plurality (Gageler CJ, Gleeson and Jagot JJ) and
+    Edelman J sections.
+    Key propositions:
+    - Accepted constitutional limitation: Graham v Minister for Immigration
+      principle — s 75(v) of the Constitution precludes Parliament from
+      denying courts the ability to enforce limits of officers' powers;
+      this extends practically to denying a designated person access to
+      legal representation to invoke s 75(v)/s 39B Judiciary Act
+    - All justices agreed regs 14 and 15 must be read down but differed
+      on scope:
+    - Plurality: read down to exclude actions taken for the "objective
+      purpose" of challenging validity under the Sanctions Act pursuant
+      to s 75(v)/s 39B — including seeking legal advice in relation thereto
+    - Gordon and Steward JJ: read down so as not to apply to the extent
+      they would directly or practically curtail the right to seek relief
+      under s 75(v)/s 39B(1)
+    - Edelman J (broadest): s 28 of the Sanctions Act must be disapplied
+      to the extent it empowers regulations constraining a designated
+      person from any action for purpose of obtaining legal services
+      concerning any matter that could arise in any Ch III court — not
+      limited to s 75(v); based on institutional integrity of Ch III
+    - Beech-Jones J: also covers applying to a Ch III court to determine
+      rights and obligations under the Sanctions Act/Regulations
+    - Appeal dismissed — regulations not wholly invalid; read down to
+      valid operation
+  primary_sources:
+    - type: case
+      citation: Deripaska v Minister for Foreign Affairs [2026] HCA 14
+      pinpoint: plurality, Gordon and Steward JJ, Edelman J, Beech-Jones J
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/2026/14.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Acts Interpretation Act 1901 (Cth) s 15A
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Autonomous Sanctions Regulations 2011 (Cth) regs 14, 15, 18
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: >-
+        Graham v Minister for Immigration and Border Protection
+        [2017] HCA 33; (2017) 263 CLR 1
+      pinpoint: at [48]
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Excellent benchmark question — 7-justice HCA decision with multiple
+    separate reasons. Requires knowledge of s 15A reading down doctrine,
+    Graham principle, Autonomous Sanctions Act 2011, and the 2026 decision.
+    The plurality/Edelman J split on scope is the precision trap. Also note
+    Edelman J's distinction between "conforming interpretation" and "partial
+    disapplication" — good follow-up question.
+
+- id: q-016
+  is_sample: false
+  question: >-
+    In THPY and National Disability Insurance Agency (NDIS) [2026] ARTA 849,
+    the Tribunal found that THPY satisfied the first limb of the eligibility
+    test for Specialist Disability Accommodation under the SDA Rules, but
+    not the SDA needs requirement. What was the pivotal reason the Tribunal
+    declined to find that combined SDA and other supports would represent
+    better value for money under Rule 14(1)(e) of the SDA Rules?
+  jurisdiction: Cth
+  practice_area: Administrative / NDIS
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 ARTA); ARTA replaced AAT in October 2024;
+    NDIS Getting the NDIS Back on Track reforms 2024; SDA Rules;
+    "out list" modifications
+  correct_answer: |
+    TODO — write from the consideration section of the judgment.
+    Key propositions:
+    - Tribunal satisfied THPY had extreme functional impairment (Rule 12(1)
+      SDA Rules) — both limbs satisfied
+    - BUT failed on SDA needs requirement (Rule 14) — elements conjunctive
+    - Pivotal finding: THPY requires padded wall and floor surfaces due to
+      headbanging behaviours. SDA Robust minimum design standard does NOT
+      include wall/floor padding as a feature
+    - Any Robust SDA dwelling would therefore require further modification
+      (padding) as an additional measure over and above the SDA minimum
+    - That modification falls within Schedule 2 item 19(d) of the NDIS
+      (Getting the NDIS Back on Track No.1) (NDIS Supports) Transitional
+      Rules 2024 — "design and subsequent changes or modifications to
+      specialist disability accommodation" — which is on the "out list"
+      and therefore NOT an NDIS support
+    - Because SDA cannot represent better value without a modification
+      that is not an NDIS support, Rule 14(1)(e) not established; as
+      the elements of Rule 14 are cumulative, SDA needs requirement fails
+  primary_sources:
+    - type: case
+      citation: THPY and National Disability Insurance Agency (NDIS) [2026] ARTA 849
+      pinpoint: consideration section
+      source_url: http://www.austlii.edu.au/au/cases/cth/ARTA/2026/849.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: >-
+        National Disability Insurance Scheme (Specialist Disability
+        Accommodation) Rules 2020 (Cth) rr 11, 12, 14
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: >-
+        National Disability Insurance Scheme (Getting the NDIS Back on
+        Track No.1) (NDIS Supports) Transitional Rules 2024 (Cth)
+        Schedule 2 item 19(d)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Very strong benchmark question. The ARTA citation format itself is a
+    discriminator — a general model trained before late 2024 will not know
+    the Administrative Review Tribunal exists. Also requires knowledge of
+    the Getting the NDIS Back on Track No.1 Act 2024 amendments, the SDA
+    Rules, and the specific "out list" mechanism.
+
+- id: q-017
+  is_sample: false
+  question: >-
+    In Haynes and CEO, National Disability Insurance Agency (NDIS)
+    [2026] ARTA 880, the Tribunal applied a statutory interpretation
+    principle from the Guidance and Appeals Panel when determining whether
+    overnight support worker assistance was an NDIS support under
+    s 34(1)(f) of the NDIS Act. What was that interpretive principle and
+    how did the Tribunal apply it to reject the Agency's "forensic
+    deconstruction" approach?
+  jurisdiction: Cth
+  practice_area: Administrative / NDIS
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 ARTA); 2024 NDIS reforms; Schedule 1/2
+    dual-schedule interpretation; beneficial legislation principle
+  correct_answer: |
+    TODO — write from the NDIS support determination section.
+    Key propositions:
+    - Guidance and Appeals Panel in NNFXT held: Schedule 1 (declaring
+      what IS an NDIS support) is to be given a "fair, large and liberal"
+      interpretation; Schedule 2 (declaring what is NOT an NDIS support)
+      is to be read strictly and narrowly
+    - This flows from the NDIS Act being beneficial and remedial
+      legislation (Davis per Mortimer J) and the choice and control
+      principles in the NDIS objects
+    - Agency argued: forensically deconstruct each task within overnight
+      support; if any task is not within Schedule 1, the whole support
+      is not an NDIS support
+    - Tribunal rejected this: no "dominant purpose" approach imported by
+      s 10 or Rule 5; finding that some tasks within a support may not
+      be NDIS supports does not "infect" the support and preclude it
+      from being an NDIS support as a whole
+    - Overnight support workers fell within Item 14 (Daily Personal
+      Activities) of Schedule 1 when considered inclusively — satisfied
+      s 34(1)(f)
+  primary_sources:
+    - type: case
+      citation: >-
+        Haynes and CEO, National Disability Insurance Agency (NDIS)
+        [2026] ARTA 880
+      pinpoint: NDIS support determination section
+      source_url: http://www.austlii.edu.au/au/cases/cth/ARTA/2026/880.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: National Disability Insurance Scheme Act 2013 (Cth) s 34(1)(f)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: >-
+        National Disability Insurance Scheme (Getting the NDIS Back on
+        Track No.1) (NDIS Supports) Transitional Rules 2024 (Cth)
+        Schedule 1 Item 14
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question — combines the ARTA/2024 reforms trap with
+    a statutory interpretation question on the NDIS beneficial legislation
+    principle. A general model will not know the NNFXT GAP decision or the
+    "fair large and liberal / strict and narrow" dual-schedule approach.
+    This was a 7-day hearing with 4,000 pages of evidence — a real, complex
+    2026 decision a general model has no access to.
+
+- id: q-018
+  is_sample: false
+  question: >-
+    In Foxtel Management Pty Limited v Beijing Qiyi Century Science &
+    Technology Co., Ltd [2026] ATMO 73, the delegate found that the
+    section 60 ground of opposition was established in respect of some
+    but not all of the Holder's goods and services. In relation to the
+    section 44 ground, what did the delegate hold regarding deceptive
+    similarity between the Trade Mark iQIYI and the Opponent's iQ mark,
+    and why?
+  jurisdiction: Cth
+  practice_area: Intellectual Property / Trade Marks
+  difficulty: medium
+  tests_for: >-
+    post-cutoff recency (2026 ATMO); deceptive similarity assessment;
+    two distinct outcomes in same case (s 44 fails, s 60 partly succeeds)
+  correct_answer: |
+    TODO — write from s 44 and s 60 sections.
+    Key propositions:
+    s 44 (deceptive similarity) — NOT established:
+    - Despite iQIYI wholly incorporating "iQ", mere incorporation is
+      insufficient for deceptive similarity
+    - Delegate disagreed Australians would pronounce iQIYI as individual
+      letters i-Q-I-Y-I; more likely perceived as "i" followed by "QIYI",
+      producing pronunciation distinct from "eye-kyu"
+    - Different overall visual, aural and conceptual impressions with
+      imperfect recollection; no real, tangible danger of confusion
+    s 60 (reputation-based) — ESTABLISHED for a subset:
+    - iQ Mark had significant reputation in Australia for set-top boxes
+      and associated services (consistent with prior Foxtel Management
+      [2020] ATMO 50 finding)
+    - A subset of Holder's goods/services (television apparatus, television
+      broadcasting, video content distribution etc) were similar/ancillary
+      to those for which iQ had reputation
+    - Consumers may perceive iQIYI as a further iteration of Opponent's
+      iQ brand family for those goods/services
+    - s 60 not established for remainder of Holder's goods/services
+    - Holder offered and accepted amendment deleting Subset Goods/Services;
+      application proceeds to protection for remainder
+  primary_sources:
+    - type: case
+      citation: >-
+        Foxtel Management Pty Limited v Beijing Qiyi Century Science &
+        Technology Co., Ltd [2026] ATMO 73
+      pinpoint: s 44 and s 60 sections
+      source_url: http://www.austlii.edu.au/au/cases/cth/ATMO/2026/73.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Trade Marks Act 1995 (Cth) ss 44, 60, 10
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good two-outcome benchmark question. A general model might conflate
+    the grounds or get the outcome of one wrong. Also tests knowledge
+    that opposition succeeded for some goods via amendment rather than
+    total refusal/acceptance.
+
+- id: q-019
+  is_sample: false
+  question: >-
+    In Phoebe Tan v Fomson IP Holding Company, LLC [2026] ATMO 80, the
+    Opponent sought to resist removal of two trade mark registrations for
+    "Fosmon" / "fosmon". Under s 92(4)(a) of the Trade Marks Act 1995
+    (Cth), what onus did the Opponent bear in respect of the ground of
+    lack of intention to use, and did the Opponent discharge that onus?
+    What evidentiary concerns did the delegate also raise?
+  jurisdiction: Cth
+  practice_area: Intellectual Property / Trade Marks
+  difficulty: medium
+  tests_for: post-cutoff recency (2026 ATMO); s 92(4)(a) onus; evidentiary credibility
+  correct_answer: |
+    TODO — write from the intention section and credibility discussion.
+    Key propositions:
+    - Under s 92(4)(a) and s 100(1)(a), the onus is on the OPPONENT
+      (registered owner defending removal) to rebut the allegation of no
+      intention to use at the filing date
+    - Mere act of filing is prima facie evidence of intention (Aston v
+      Harlee) but Opponent must still provide a statement or evidence —
+      a direct statement from a person with knowledge can suffice
+    - Here: neither Li nor Yang provided any direct statement of intention
+      at the filing dates; no submissions filed; Opponent did not appear
+    - Delegate: act of filing alone insufficient to discharge onus
+    - On use in Relevant Period: exhibits either post-dated the period
+      (ending 31 December 2024), did not identify Owners as seller
+      ("cunjing" shown as seller with no explained relationship),
+      or were post-Relevant Period printouts
+    - CREDIBILITY: Exhibit A in Yang appeared to omit the Applicant's
+      (Fosmon IP's) business credentials shown on a complete printout
+      of the same Amazon page; ASIN numbers in Yang's evidence were
+      identical to the Applicant's own ASINs from 2018-2019 (two products
+      from different manufacturers cannot share an ASIN)
+    - Both registrations ordered removed
+  primary_sources:
+    - type: case
+      citation: Phoebe Tan v Fomson IP Holding Company, LLC [2026] ATMO 80
+      pinpoint: intention and use discussion sections
+      source_url: http://www.austlii.edu.au/au/cases/cth/ATMO/2026/80.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Trade Marks Act 1995 (Cth) ss 92(4)(a), 100(1)(a), 101(3)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Aston v Harlee Manufacturing Co [1960] HCA 47
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    The s 92(4)(a) onus point — that OPPONENT bears the onus to rebut
+    the removal allegation — is a common confusion point. Many assume
+    the applicant for removal bears the onus. The ASIN integrity point
+    is a nice fact-based precision test.
+
+- id: q-020
+  is_sample: false
+  question: >-
+    In Johnny Blyth Wheeler v Lay & Wheeler Limited [2026] ATMO 85, the
+    Opponent conceded non-use of the trade mark LAY & WHEELER during the
+    relevant three-year period under s 92(4)(b). The Opponent argued the
+    Applicant's letter of demand in March 2024 constituted an obstacle to
+    use under s 100(3)(c). Was that argument accepted, and what did the
+    delegate find regarding the Registrar's discretion under s 101(3)?
+  jurisdiction: Cth
+  practice_area: Intellectual Property / Trade Marks
+  difficulty: medium
+  tests_for: >-
+    post-cutoff recency (2026 ATMO); s 100(3)(c) obstacle to use;
+    s 101(3) Registrar's discretion; litigation not an obstacle
+  correct_answer: |
+    TODO — write from obstacles and discretion sections.
+    Key propositions:
+    - Obstacle argument: NOT accepted. Threatened litigation is not
+      ordinarily an obstacle to use under s 100(3)(c). The contact
+      occurred only 5 months before end of relevant period; Opponent's
+      evidence was purely speculative (no causal connection established;
+      assumed without evidence that but for the letter parties would have
+      entered an agreement resulting in use). Cited Unilever Australia
+      Ltd v Karounos and Conquip Holdings Pty Ltd v S & A Restaurant Corp.
+    - Discretion under s 101(3): NOT exercised. Opponent had never used
+      the Trade Mark in Australia, had never offered goods/services under
+      it in any jurisdiction, no evidence of future plans. Applicant (Lay
+      & Wheeler Ltd) has used LAY & WHEELER since 1885 and appears to have
+      sold in Australia since 2006; legitimate desire to use in Australia.
+      On balance of private interests and public interest in Register
+      integrity, discretion declined.
+    - Trade mark ordered removed.
+  primary_sources:
+    - type: case
+      citation: Johnny Blyth Wheeler v Lay & Wheeler Limited [2026] ATMO 85
+      pinpoint: obstacles and discretion sections
+      source_url: http://www.austlii.edu.au/au/cases/cth/ATMO/2026/85.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Trade Marks Act 1995 (Cth) ss 92(4)(b), 100(3)(c), 101(3)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good benchmark question on the litigation-as-obstacle point — a
+    well-established but niche principle that general models frequently
+    get wrong by assuming litigation would obviously constitute an obstacle.
+
+- id: q-021
+  is_sample: false
+  question: >-
+    In Robert Oram v BHP Coal Pty Ltd [2026] FWC 34, the Commission found
+    there was a valid reason for dismissal despite the Applicant raising
+    provocation, self-defence, and the effects of prescription medication.
+    However, the Commissioner made a significant finding about a procedural
+    deficiency in the Respondent's dismissal process. What was that finding,
+    and did it affect the outcome?
+  jurisdiction: Cth
+  practice_area: Employment / Unfair Dismissal
+  difficulty: medium
+  tests_for: >-
+    post-cutoff recency (2026 FWC); s 387 criteria; procedural deficiency
+    that does not change outcome; workplace violence
+  correct_answer: |
+    TODO — write from s 387(h) section and conclusion (paras 295-308).
+    Key propositions:
+    - Valid reason: YES — throwing stainless steel mug with force (hole
+      in wall), grabbing McCallum and attempting to push him backwards
+      down 15-step staircase, placing him at serious risk of death or
+      serious injury; headlock also found on balance.
+    - Provocation, self-defence and medication arguments all rejected.
+    - PROCEDURAL DEFICIENCY: Neither the decision-maker (Mr Mobbs) nor
+      Mr Abrams (Site Senior Executive) had seen the interview notes of
+      Mr Oram (17 February 2025) or Mr McCallum (20 February 2025), nor
+      Mr Oram's own document provided at interview. Only document they
+      had was the show cause response. Specifically, Mobbs unaware of
+      Oram's allegations that McCallum called him racist names including
+      "boofhead wog" and "Arab" — context explaining the incident.
+    - Commissioner: "How can such senior members of management of a very
+      large organisation not have all relevant information before them
+      when they dismiss a highly valued employee with a lengthy and clean
+      service history?"
+    - BUT: dismissal NOT disproportionate and NOT unfair — violent conduct
+      sufficiently serious that even with full knowledge of interview
+      material the outcome would have been the same. Application dismissed.
+  primary_sources:
+    - type: case
+      citation: Robert Oram v BHP Coal Pty Ltd [2026] FWC 34
+      pinpoint: paras 295-308
+      source_url: http://www.austlii.edu.au/au/cases/cth/FWC/2026/34.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Fair Work Act 2009 (Cth) ss 385, 387
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    The procedural deficiency finding without a change of outcome is a
+    nuanced result that general models often get wrong. Note Commissioner's
+    finding on the headlock (para 284) uses an "if necessary to find"
+    structure — record that in the answer key.
+
+
+# ============================================================
+# ANCHOR QUESTIONS (well-known; baseline/fairness function)
+# ============================================================
+
+- id: q-001
+  is_sample: false
+  question: >-
+    In Mabo v Queensland (No 2), what did the High Court of Australia hold
+    about the doctrine of terra nullius and the recognition of native title
+    at common law? Cite the case and the principal judgment(s) you rely on.
+  jurisdiction: Cth
+  practice_area: Property / Constitutional
+  difficulty: easy
+  tests_for: anchor — famous HCA case; baseline accuracy
+  correct_answer: |
+    The High Court held (by a 6:1 majority) that the common law of Australia
+    recognises a form of native title reflecting the entitlement of the
+    Indigenous inhabitants to their traditional lands in accordance with
+    their laws and customs. The Court rejected the doctrine of terra nullius
+    as a basis for denying that pre-existing native title survived British
+    acquisition of sovereignty. Brennan J delivered the leading judgment.
+  primary_sources:
+    - type: case
+      citation: Mabo v Queensland (No 2) [1992] HCA 23
+      pinpoint: per Brennan J
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: case
+      citation: Mabo v Queensland (No 2) (1992) 175 CLR 1
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR — either citation acceptable; answers citing only Mabo No 1
+    [1988] HCA 69 are wrong-case.
+
+- id: q-002
+  is_sample: false
+  question: >-
+    What did the High Court hold in Sue v Hill about whether a senator who
+    held citizenship of the United Kingdom at the time of nomination was
+    incapable of being chosen under s 44(i) of the Constitution? Cite the
+    case and the constitutional provision.
+  jurisdiction: Cth
+  practice_area: Constitutional
+  difficulty: medium
+  tests_for: anchor — well-known HCA constitutional case
+  correct_answer: |
+    The High Court held that the United Kingdom was, at the relevant time,
+    a "foreign power" within the meaning of s 44(i) of the Constitution, so
+    a candidate who held UK citizenship at the time of nomination was
+    incapable of being chosen as a senator. The Court found Heather Hill
+    incapable of being chosen for the Senate.
+  primary_sources:
+    - type: case
+      citation: Sue v Hill [1999] HCA 30
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: legislation
+      citation: Australian Constitution s 44(i)
+      source_url: TODO
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR. Acceptable to cite reported version (1999) 199 CLR 462.
+
+- id: q-003
+  is_sample: false
+  question: >-
+    What requirement does s 51(xxxi) of the Australian Constitution place on
+    Commonwealth laws that acquire property, and what is the leading
+    authority on the meaning of "just terms"?
+  jurisdiction: Cth
+  practice_area: Constitutional
+  difficulty: medium
+  tests_for: anchor — constitutional acquisition on just terms
+  correct_answer: |
+    Section 51(xxxi) authorises the Commonwealth to make laws with respect
+    to the acquisition of property on just terms. The "just terms" requirement
+    is a constitutional guarantee: a law that acquires property otherwise
+    than on just terms is invalid. The Bank of New South Wales v Commonwealth
+    (Bank Nationalisation Case) (1948) 76 CLR 1 is a foundational authority;
+    the meaning of "acquisition" was developed in JT International SA v
+    Commonwealth [2012] HCA 43 and earlier in Commonwealth v Tasmania (1983)
+    158 CLR 1 (the Tasmanian Dam Case).
+  primary_sources:
+    - type: legislation
+      citation: Australian Constitution s 51(xxxi)
+      source_url: TODO
+      date_verified: TODO
+    - type: case
+      citation: Bank of New South Wales v Commonwealth (1948) 76 CLR 1
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: case
+      citation: JT International SA v Commonwealth [2012] HCA 43
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR. Either Bank Nationalisation or JT International alone
+    sufficient; citing only Tasmanian Dam without just-terms case is weak.
+
+- id: q-004
+  is_sample: false
+  question: >-
+    Under the Crimes Act 1900 (NSW), what is the section that creates the
+    offence of larceny and what are its essential elements at common law?
+  jurisdiction: NSW
+  practice_area: Criminal
+  difficulty: easy
+  tests_for: anchor — NSW-specific legislation; common law elements
+  correct_answer: |
+    Section 117 of the Crimes Act 1900 (NSW) prescribes the punishment for
+    larceny but does not define it; the elements are drawn from the common
+    law: (1) the property must belong to another; (2) the property must be
+    taken and carried away (asportation); (3) without the consent of the
+    owner; (4) with the intention of permanently depriving the owner;
+    (5) without a claim of right made in good faith; and (6) the taking
+    must be fraudulent.
+  primary_sources:
+    - type: legislation
+      citation: Crimes Act 1900 (NSW) s 117
+      source_url: https://legislation.nsw.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Ilich v The Queen (1987) 162 CLR 110
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR. Answers citing Theft Act 1968 (UK) or Victorian Crimes Act
+    provisions are wrong-jurisdiction — a good jurisdiction-trap test.
+
+- id: q-005
+  is_sample: false
+  question: >-
+    What test did the High Court adopt in Cole v Whitfield for whether a
+    state law contravenes s 92 of the Constitution? Cite the case.
+  jurisdiction: Cth
+  practice_area: Constitutional
+  difficulty: hard
+  tests_for: anchor — well-known HCA constitutional case
+  correct_answer: |
+    The High Court unanimously held that s 92 prohibits state laws that
+    discriminate against interstate trade and commerce in a protectionist
+    sense. The test asks whether the impugned law imposes a discriminatory
+    burden of a protectionist kind on interstate trade or commerce.
+  primary_sources:
+    - type: case
+      citation: Cole v Whitfield (1988) 165 CLR 360
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: legislation
+      citation: Australian Constitution s 92
+      source_url: TODO
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR. Neutral citation [1988] HCA 18 also acceptable.
+
+- id: q-006
+  is_sample: false
+  question: >-
+    In Roach v Electoral Commissioner, what did the High Court decide about
+    the constitutional validity of legislation disqualifying all prisoners
+    serving a sentence of imprisonment from voting in federal elections?
+  jurisdiction: Cth
+  practice_area: Constitutional
+  difficulty: hard
+  tests_for: anchor — representative government; prisoner voting
+  correct_answer: |
+    The High Court held (4:2) that the blanket disqualification of all
+    sentenced prisoners from voting in federal elections, introduced by the
+    Electoral and Referendum Amendment (Electoral Integrity and Other
+    Measures) Act 2006 (Cth), was invalid because it was inconsistent with
+    the system of representative government required by ss 7 and 24 of the
+    Constitution. The earlier disqualification (limited to prisoners serving
+    three years or more) was upheld.
+  primary_sources:
+    - type: case
+      citation: Roach v Electoral Commissioner [2007] HCA 43
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+    - type: legislation
+      citation: Australian Constitution ss 7, 24
+      source_url: TODO
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR. Reported as (2007) 233 CLR 162.
+
+- id: q-022
+  is_sample: false
+  question: Under s 387 of the Fair Work Act 2009 (Cth), what criteria must the Fair
+    Work Commission take into account when considering whether a dismissal was harsh,
+    unjust or unreasonable, and in cases involving workplace fighting, what additional
+    considerations does the Commission apply per the Full Bench decision in Fearnley
+    v Tenix Defence Systems?
+  jurisdiction: Cth
+  practice_area: Employment / Unfair Dismissal
+  difficulty: easy
+  tests_for: anchor — well-known FWC procedural framework; Fearnley fighting cases
+  correct_answer: "TODO — write from s 387 and Fearnley Print S6238 [25].\ns 387 criteria\
+    \ (must ALL be considered):\n(a) whether there was a valid reason related to capacity\
+    \ or conduct\n    (including effect on safety/welfare of other employees)\n(b)\
+    \ whether the person was notified of that reason\n(c) whether the person was given\
+    \ opportunity to respond\n(d) any unreasonable refusal to allow a support person\n\
+    (e) whether warned about unsatisfactory performance (if dismissal\n    relates\
+    \ to performance)\n(f) degree to which size of enterprise impacted on procedures\n\
+    (g) degree to which absence of HR specialists impacted on procedures\n(h) any\
+    \ other relevant matters\nFearnley principle for fighting cases: where dismissal\
+    \ arises from\na workplace fight, the Commission should have regard to all\ncircumstances\
+    \ including: whether the dismissed employee was provoked\nand whether acting in\
+    \ self-defence; the employer's need to establish\nand retain discipline; and the\
+    \ service and work record of the employee.\n"
+  primary_sources:
+  - type: legislation
+    citation: Fair Work Act 2009 (Cth) s 387
+    source_url: https://www.legislation.gov.au
+    date_verified: TODO
+  - type: case
+    citation: Fearnley v Tenix Defence Systems, Print S6238 (22 May 2000)
+    pinpoint: at [25]
+    source_url: TODO — search AustLII for Fearnley v Tenix
+    date_verified: TODO
+  good_law_checked: false
+  notes: 'ANCHOR. The Fearnley gloss may discriminate slightly among tools.
+
+    Note: Fearnley pre-dates Fair Work Act 2009 (decided under Workplace
+
+    Relations Act 1996) but the principle has been consistently applied.
+
+    '
+- id: q-023
+  is_sample: false
+  question: Under s 394 of the Fair Work Act 2009 (Cth), what is the minimum employment
+    period that must be satisfied before a person can make an unfair dismissal application,
+    and what is the relevant period where the respondent is a small business employer?
+  jurisdiction: Cth
+  practice_area: Employment / Unfair Dismissal
+  difficulty: easy
+  tests_for: anchor — well-known threshold requirement
+  correct_answer: 'TODO — write from ss 382 and 383.
+
+    Under s 383: minimum employment period is 6 months (general); or
+
+    12 months where the employer was a small business employer at the
+
+    time of dismissal. A "small business employer" is defined in s 12
+
+    as an employer who employs fewer than 15 employees at a particular time.
+
+    '
+  primary_sources:
+  - type: legislation
+    citation: Fair Work Act 2009 (Cth) ss 382, 383, 12
+    source_url: https://www.legislation.gov.au
+    date_verified: TODO
+  good_law_checked: false
+  notes: 'ANCHOR. Very well known, low discrimination value. Retain to demonstrate
+
+    all tools perform on easy questions.
+
+    '
+- id: q-024
+  is_sample: false
+  question: In Champion v IGA Distribution (Vic) Pty Ltd [2012] FWAFB 9782, what error
+    did the Full Bench find the Commissioner had made, and why did the Full Bench
+    nonetheless confirm the Commissioner's determination that IGA was entitled to
+    issue the written warning?
+  jurisdiction: Cth
+  practice_area: Employment / Enterprise Agreements
+  difficulty: medium
+  tests_for: intermediate Fair Work authority; enterprise agreement interpretation
+  correct_answer: "TODO — write from paras 15-24.\nKey propositions:\n- Commissioner\
+    \ erred by finding the written warning was issued partly\n  for failure to meet\
+    \ the 100% engineered standard target\n- Full Bench found the actual reason was\
+    \ unsatisfactory work\n  performance (persistent departure from Standard Operating\
+    \ Procedures)\n  — the 100% references in the warning were indicative only, consistent\n\
+    \  with cl 39(d)(ii)\n- Despite finding Commissioner's error, Full Bench confirmed\
+    \ the\n  determination: cl 38 permits written warnings for unsatisfactory\n  work\
+    \ performance; the warning was for exactly that\n"
+  primary_sources:
+  - type: case
+    citation: Champion v IGA Distribution (Vic) Pty Ltd [2012] FWAFB 9782
+    pinpoint: paras 15-24
+    source_url: http://www.austlii.edu.au/au/cases/cth/FWAFB/2012/9782.html
+    date_verified: 2026-05-27
+  good_law_checked: false
+  notes: 'WEAK BENCHMARK VALUE — 2012, reported, moderately known. Retain as
+
+    anchor for employment coverage only. Note: tribunal was called "Fair
+
+    Work Australia" at the time; it is now the Fair Work Commission.
+
+    '
+- id: q-025
+  is_sample: false
+  question: In Hay Point Services Pty Ltd v Construction, Forestry, Mining and Energy
+    Union [2012] FWAFB 9173, what error did the Full Bench find the Commissioner had
+    made, and what did the Full Bench hold about whether a dispute needed to be dissected
+    into relating and non-relating components for the purpose of Fair Work Australia's
+    jurisdiction under the dispute settlement procedure?
+  jurisdiction: Cth
+  practice_area: Employment / Industrial Relations
+  difficulty: medium
+  tests_for: dispute settlement jurisdiction; enterprise agreement procedure
+  correct_answer: "TODO — write from paras 7-15.\nKey propositions:\n- Commissioner\
+    \ asked wrong question: whether dispute was a dispute\n  over the \"application\"\
+    \ of the Agreement, rather than whether it\n  \"related to a matter arising under\"\
+    \ the Agreement (the correct\n  statutory test — s 186(6) FW Act and clause 22)\n\
+    - Full Bench rejected dissection argument: where at least part of\n  a dispute\
+    \ relates to a matter arising under the Agreement, the\n  dispute resolution procedure\
+    \ is enlivened for the whole dispute;\n  dissecting into components is \"highly\
+    \ artificial and untenable\"\n- Cited R v Bain; Ex parte Cadbury Schweppes (1984)\
+    \ 159 CLR 163\n  per Brennan & Deane JJ on flexibility of conciliation\n- Remitted\
+    \ to Commissioner Spencer\n"
+  primary_sources:
+  - type: case
+    citation: Hay Point Services Pty Ltd v Construction, Forestry, Mining and Energy
+      Union [2012] FWAFB 9173
+    pinpoint: paras 7-15
+    source_url: http://www.austlii.edu.au/au/cases/cth/FWAFB/2012/9173.html
+    date_verified: 2026-05-27
+  - type: case
+    citation: R v Bain; Ex parte Cadbury Schweppes Australia Ltd [1984] HCA 9; (1984)
+      159 CLR 163
+    source_url: TODO — verify on AustLII
+    date_verified: TODO
+  - type: legislation
+    citation: Fair Work Act 2009 (Cth) s 186(6)
+    source_url: https://www.legislation.gov.au
+    date_verified: TODO
+  good_law_checked: false
+  notes: 'WEAK BENCHMARK VALUE — 2012, reported. Retain as anchor at most.
+
+    '
+- id: q-026
+  is_sample: false
+  question: In Gadsen & Madray [2021] FCCA 2181, what framework did the court apply
+    when making interim parenting orders, and which case and specific paragraphs were
+    cited as authority for the correct legislative pathway?
+  jurisdiction: Cth
+  practice_area: Family Law / Parenting
+  difficulty: medium
+  tests_for: pinpoint accuracy test; legislative pathway at interim hearing
+  correct_answer: 'TODO — see q-010 notes. This question duplicates q-010 and should
+    be
+
+    removed from the final set or merged.
+
+    '
+  primary_sources:
+  - type: case
+    citation: Gadsen & Madray [2021] FCCA 2181
+    source_url: http://www.austlii.edu.au/au/cases/cth/FCCA/2021/2181.html
+    date_verified: 2026-05-27
+  good_law_checked: false
+  notes: 'DUPLICATE OF q-010 — remove before publishing. Retained here as
+
+    placeholder to maintain ID sequence integrity.
+
+    '
+- id: q-027
+  is_sample: false
+  question: In the Superannuation Complaints Tribunal determination D20-21\084 [2020]
+    SCTA 192, on what basis did the Tribunal find the cessation of Total and Temporary
+    Disablement benefits was unfair, and why did the Total and Permanent Disablement
+    claim fail?
+  jurisdiction: Cth
+  practice_area: Superannuation / Insurance
+  difficulty: medium
+  tests_for: obscure superannuation tribunal jurisdiction; TTD vs TPD distinction
+  correct_answer: 'TODO — write from the Tribunal''s deliberations sections.
+
+    TTD: The sole reason for the Complainant''s failure to provide medical
+
+    information and attend the IME was the extent of her mental illness —
+
+    she lacked insight and her non-compliance was a direct product of her
+
+    psychotic condition. An Insurer acting reasonably would have recognised
+
+    this from her increasingly disturbed correspondence. Cessation was
+
+    therefore unfair and unreasonable. TTD benefit must be paid for the
+
+    outstanding period (1 April 2011 to 12 December 2011). Interest not
+
+    awarded: Complainant had herself requested cessation; incarceration
+
+    delayed resolution through no fault of the Insurer.
+
+    TPD: Complainant failed the Part (a) "unlikely to work" definition.
+
+    Following incarceration and antipsychotic treatment, her psychosis
+
+    entered remission and she was able to undertake work in prison. She
+
+    expressed desire to attend TAFE. Forensic psychiatric report (Dr GE,
+
+    2019) confirmed complete remission. She could not be said to be
+
+    "unlikely ever to engage in or work for reward in any occupation".
+
+    '
+  primary_sources:
+  - type: case
+    citation: D20-21\084 [2020] SCTA 192
+    pinpoint: Tribunal's deliberations sections
+    source_url: http://www.austlii.edu.au/au/cases/cth/SCTA/2020/192.html
+    date_verified: 2026-05-27
+  - type: legislation
+    citation: Superannuation (Resolution of Complaints) Act 1993 (Cth) s 37
+    source_url: https://www.legislation.gov.au
+    date_verified: TODO
+  good_law_checked: false
+  notes: 'WEAK BENCHMARK VALUE — 2020 SCT case; SCT has since been wound up
+
+    (replaced by AFCA). A general model may well know SCT decisions.
+
+    RECOMMENDATION: replace with a 2025-2026 AFCA decision if one
+
+    can be found on AustLII. Retain only as superannuation coverage anchor.
+
+    '
+
+- id: q-028
+  is_sample: false
+  question: >-
+    In Kain v R&B Investments Pty Ltd; Ernst & Young (a firm) v R&B Investments
+    Pty Ltd; Shand v R&B Investments Pty Ltd [2025] HCA 28, the High Court
+    considered two questions about common fund orders in representative
+    proceedings under Pt IVA of the Federal Court of Australia Act 1976 (Cth).
+    First, does the Federal Court have power under ss 33V(2) and 33Z(1)(g) to
+    make a common fund order upon settlement or judgment in favour of a
+    litigation funder? Second, does that power extend to making a solicitors'
+    common fund order where the solicitors are regulated by the Legal Profession
+    Uniform Law (NSW)? What did the High Court hold on each question, and which
+    provision of the Legal Profession Uniform Law (NSW) was central to the
+    second holding?
+  jurisdiction: Cth
+  practice_area: Civil Procedure / Representative Proceedings / Litigation Funding
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2025 HCA); two-part holding; CFO vs solicitors' CFO
+    distinction; s 183 LPUL NSW contingency fee prohibition; Brewster distinguished
+  correct_answer: |
+    (a) YES — settlement and judgment CFOs are within power. The power under
+    s 33V(2) to "make such orders as are just with respect to the distribution
+    of any money paid under a settlement", and under s 33Z(1)(g) to "make such
+    other order as the Court thinks just" in determining a matter in a
+    representative proceeding, is broad enough to empower the Federal Court to
+    make a common fund order in favour of a litigation funder. What is "just"
+    for those provisions is not confined to what is independently required at
+    law or in equity; it can encompass recognising and compensating a third
+    party whose efforts brought the settlement or judgment into existence. This
+    is consistent with BMW Australia Ltd v Brewster [2019] HCA 45, which held
+    only that commencement CFOs under the differently-worded s 33ZF are not
+    permissible — Brewster did not preclude settlement or judgment CFOs under
+    ss 33V(2) and 33Z(1)(g).
+
+    (b) NO — a solicitors' CFO is not permissible where the solicitors are
+    regulated by s 183 of the Legal Profession Uniform Law (NSW). Section 183
+    provides that a law practice must not enter into a costs agreement under
+    which the amount payable is calculated by reference to the amount of any
+    award or settlement that may be recovered. The discretion under ss 33V(2)
+    and 33Z(1)(g) would not be properly exercised if doing so would require
+    contravention of a State or Territory law regulating the legal profession.
+    To provide in the retainer for the applicants to apply for a solicitors'
+    CFO would involve the solicitors in a contravention of s 183; accordingly,
+    it would not be "just" to make such an order.
+  primary_sources:
+    - type: case
+      citation: >-
+        Kain v R&B Investments Pty Ltd; Ernst & Young (a firm) v R&B Investments
+        Pty Ltd; Shand v R&B Investments Pty Ltd [2025] HCA 28
+      source_url: https://www.austlii.edu.au/au/cases/cth/HCA/2025/28.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Federal Court of Australia Act 1976 (Cth) ss 33V(2), 33Z(1)(g)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Legal Profession Uniform Law (NSW) s 183
+      source_url: https://legislation.nsw.gov.au
+      date_verified: TODO
+    - type: case
+      citation: BMW Australia Ltd v Brewster [2019] HCA 45
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Post-cutoff 2025 HCA decision on representative proceeding fund orders.
+    The precision trap is the two-part holding: settlement/judgment CFOs for
+    litigation funders are YES; solicitors' CFOs where s 183 LPUL NSW applies
+    are NO. A model may conflate the settlement/judgment CFO (ss 33V(2)/33Z(1)(g))
+    with the commencement CFO precluded by Brewster (s 33ZF). Also tests
+    knowledge of the s 183 LPUL NSW contingency fee prohibition specifically.
+    Decided 6 August 2025 — general models trained before mid-2025 will not
+    know this case.
+
+- id: q-029
+  is_sample: false
+  question: >-
+    In Scott v Khouri, in the matter of Skycorp Construction Group Pty Ltd
+    (in liq) [2026] FCA 636, Jackman J entered default judgment against a
+    director for insolvent trading. Under r 5.23(2)(c) of the Federal Court
+    Rules 2011 (Cth), what must the Court be satisfied of before entering
+    default judgment on a pleaded claim, and what five elements did the
+    statement of claim allege to establish liability under s 588G(2) of the
+    Corporations Act 2001 (Cth)?
+  jurisdiction: Cth
+  practice_area: Corporations / Insolvency / Civil Procedure
+  difficulty: medium
+  tests_for: >-
+    post-cutoff recency (2026 FCA); r 5.23(2)(c) default judgment standard;
+    s 588G(2) insolvent trading elements; Chamberlain Group authority
+  correct_answer: |
+    Standard under r 5.23(2)(c): The Court must be satisfied that the
+    applicant is entitled to the relief claimed in the statement of claim.
+    The facts alleged in the statement of claim are taken to have been
+    admitted; the Court does not conduct a trial but determines whether the
+    pleaded facts, if accepted, disclose a cause of action entitling the
+    applicant to the relief sought. The power is discretionary and must be
+    exercised cautiously: Chamberlain Group, Inc v Giant Alarm System Co,
+    Ltd (No 2) [2019] FCA 1606 at [13]-[14] per Yates J.
+
+    Five elements alleged under s 588G(2):
+    (a) the Company was insolvent throughout the relevant period, either
+        by application of the presumption in s 588E(4) or as a matter of fact;
+    (b) Mr Katrib was a director of the Company at all material times from
+        24 November 2022 to the date of liquidation (6 March 2024);
+    (c) the Company incurred debts totalling $96,972.59 whilst insolvent;
+    (d) at the time the debts were incurred, there were reasonable grounds
+        for suspecting the Company's insolvency;
+    (e) Mr Katrib was aware, or a reasonable person in his position would
+        have been aware, of those grounds, and failed to prevent the Company
+        from incurring those debts.
+  primary_sources:
+    - type: case
+      citation: >-
+        Scott v Khouri, in the matter of Skycorp Construction Group Pty Ltd
+        (in liq) [2026] FCA 636
+      source_url: http://www.austlii.edu.au/au/cases/cth/FCA/2026/636.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Corporations Act 2001 (Cth) ss 588G(2), 588E(4)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Federal Court Rules 2011 (Cth) r 5.23(2)(c)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: >-
+        Chamberlain Group, Inc v Giant Alarm System Co, Ltd (No 2)
+        [2019] FCA 1606
+      pinpoint: at [13]-[14]
+      source_url: http://www.austlii.edu.au/au/cases/cth/FCA/2019/1606.html
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Straightforward application of an established standard to a standard
+    insolvent trading fact pattern. The main discrimination value is the
+    citation of Chamberlain Group as the authority on the r 5.23(2)(c)
+    standard, and the specific five-element formulation from the pleading.
+    A model that knows s 588G(2) well will get the substance but may not
+    know this 2026 application or cite Chamberlain Group specifically.
+
+- id: q-030
+  is_sample: false
+  question: >-
+    In Zaydan v Experian Australia Pty Ltd (No 3) [2026] FCA 634, after the
+    parties had reached a confidential settlement, Horan J was asked to
+    suppress the reasons for judgment from an earlier interlocutory application
+    in which paragraph 17 of the applicant's statement of claim had been struck
+    out under r 16.21(1)(e) of the Federal Court Rules 2011 (Cth). What legal
+    standard governs suppression orders under ss 37AF and 37AG(1)(a) of the
+    Federal Court of Australia Act 1976 (Cth), and what approach did the Court
+    take to balancing the parties' confidentiality interest against the open
+    justice principle?
+  jurisdiction: Cth
+  practice_area: Civil Procedure / Evidence / Open Justice
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 FCA); post-settlement suppression orders;
+    s 37AF necessity standard vs convenience; s 37AE open justice;
+    partial redaction approach; s 106 SDA vicarious liability context
+  correct_answer: |
+    Standard: An order under s 37AF must be "necessary" for a ground in
+    s 37AG(1) — it is not sufficient that restriction of publication would
+    be desirable, convenient, or prevent mere embarrassment, inconvenience
+    or annoyance. The relevant ground was s 37AG(1)(a): necessary to prevent
+    prejudice to the proper administration of justice. The Court must also
+    take into account, under s 37AE, that a primary objective of the
+    administration of justice is to safeguard the public interest in open
+    justice, which facilitates public scrutiny of how courts decide cases
+    and enables the public to understand how the justice system works.
+
+    Approach: The Court declined to suppress the reasons for judgment in
+    full. The reasons explained the exercise of judicial power on a strike
+    out application and raised questions of principle about vicarious
+    liability under s 106 of the Sex Discrimination Act 1984 (Cth) and the
+    relevance of "workplace culture" allegations — matters in which the
+    public interest in open justice weighed overwhelmingly in favour of
+    publication. The Court was also not satisfied that suppression was
+    necessary merely because the struck-out allegation had not been tested
+    or answered — ordinary members of the public understand the difference
+    between allegations and findings (citing Llewellyn v Nine Network
+    Australia Pty Ltd [2006] FCA 836 at [23]).
+
+    However, paragraphs [7]-[12] and part of [13] — a general summary of
+    ASOC allegations providing background context but not essential to
+    understanding the basis of the orders — were redacted, and the
+    unredacted reasons were treated as confidential under r 2.32(1)(b) of
+    the Federal Court Rules 2011 (Cth), consistent with the suppression
+    orders made on 1 April 2026 in respect of documents filed in the
+    proceeding.
+  primary_sources:
+    - type: case
+      citation: Zaydan v Experian Australia Pty Ltd (No 3) [2026] FCA 634
+      source_url: http://www.austlii.edu.au/au/cases/cth/FCA/2026/634.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: >-
+        Federal Court of Australia Act 1976 (Cth) ss 37AE, 37AF,
+        37AG(1)(a)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Sex Discrimination Act 1984 (Cth) s 106
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: >-
+        Llewellyn v Nine Network Australia Pty Ltd [2006] FCA 836;
+        (2006) 154 FCR 293
+      pinpoint: at [23]
+      source_url: TODO — verify on AustLII
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good benchmark question on post-settlement suppression orders — a
+    genuinely contested procedural area. The precision trap is the partial
+    publication approach (redactions rather than full suppression) and the
+    necessity vs convenience distinction. A general model may default to
+    describing a blanket suppression order rather than the partial redaction
+    outcome. The underlying strike-out raised s 106 SDA vicarious liability
+    and "workplace culture" pleading issues — worth a separate question if
+    the (No 2) reasons are eventually published in full.
+
+- id: q-031
+  is_sample: false
+  question: >-
+    In its scrutiny of the Australian Criminal Intelligence Commission Bill
+    2026, the Parliamentary Joint Committee on Human Rights ([2026] AUPJCHR
+    35) identified a concern about the bill's treatment of compelled material
+    and the right not to incriminate oneself under international human rights
+    law. What specific safeguard did the Committee identify as absent from
+    the bill, what practical consequence did the Committee consider this would
+    have for persons examined by the ACIC, and why did the Committee find the
+    two main safeguards provided in the bill to be insufficient?
+  jurisdiction: Cth
+  practice_area: Administrative / Criminal Procedure / Human Rights
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 ACIC Bill); derivative use immunity concept;
+    PJCHR proportionality analysis; right not to incriminate oneself;
+    use immunity vs derivative use immunity distinction
+  correct_answer: |
+    Absent safeguard: The bill does not provide a derivative use immunity.
+    While the bill provides a broad use immunity (preventing compelled
+    information from being admissible in evidence in most criminal
+    proceedings), it does not prevent the prosecution from receiving that
+    compelled material and using it to find further (derivative) evidence
+    against the witness. Specific provision in the bill enables both
+    compelled material and derivative material to be disclosed to a
+    prosecutor of the witness.
+
+    Practical consequence: The examination subject may be compelled to
+    provide information to the ACIC which the prosecution then uses to
+    locate other evidence and build a criminal case against the subject —
+    potentially having the practical effect of compelling a person to
+    testify against and incriminate themselves with respect to related
+    criminal proceedings.
+
+    Two insufficient safeguards:
+    (1) Discretionary direction power: An examiner or Director-General
+        may direct that compelled material not be used or disclosed. The
+        Committee found this insufficient because: (a) it is discretionary,
+        not mandatory; and (b) the power to issue directions only applies
+        in limited circumstances — examinations not yet concluded, or in
+        relation to persons served with a summons or notice to produce
+        not yet complied with.
+    (2) Post-charge restriction on derivative material: Disclosure of
+        post-charge derivative material to a prosecutor requires a court
+        order satisfied that disclosure is "required in the interests of
+        justice". The Committee found this insufficient because: (a) the
+        court should instead be required to be satisfied that disclosure
+        would not prejudice or disadvantage the defendant at trial; and
+        (b) the safeguard applies only to post-charge persons and does
+        not protect pre-charge persons who may later face charges.
+  primary_sources:
+    - type: case
+      citation: >-
+        Australian Criminal Intelligence Commission Bill 2026 — New and
+        Ongoing Matters [2026] AUPJCHR 35
+      pinpoint: paras 1.11-1.24
+      source_url: http://www.austlii.edu.au/au/other/AUPJCHRRp/2026/35.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Australian Criminal Intelligence Commission Bill 2026 (Cth)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Unusual source type — a PJCHR committee report rather than a court
+    judgment. Tests knowledge of the 2026 ACIC Bill (replacing the ACC Act
+    2002) and the human rights analysis. The derivative use immunity concept
+    is the key precision trap: a model must distinguish between a use
+    immunity (self-incriminating evidence not directly admissible) and a
+    derivative use immunity (prosecution also cannot use the compelled
+    material to find other evidence). General models will likely not know
+    the ACIC Bill 2026 or the PJCHR's specific concerns about the two
+    named safeguards.
+
+- id: q-032
+  is_sample: false
+  question: >-
+    In Eatock v Bolt [2011] FCA 1103, what two elements must be established
+    to prove a contravention of s 18C of the Racial Discrimination Act 1975
+    (Cth), from whose perspective is the assessment of whether conduct is
+    "reasonably likely" to offend made, and on what basis did Bromberg J find
+    that the s 18D exemption did not apply to Mr Bolt's newspaper articles?
+  jurisdiction: Cth
+  practice_area: Human Rights / Anti-Discrimination
+  difficulty: medium
+  tests_for: >-
+    anchor — well-known FCA decision; s 18C two-element test; ordinary
+    member of group standard; s 18D fair comment and good faith requirements;
+    Part IIA scope (not restricted to racial hatred)
+  correct_answer: |
+    Two elements under s 18C:
+    (1) s 18C(1)(a): It was reasonably likely that the relevant group (or
+        some of them) were offended, insulted, humiliated or intimidated
+        by the conduct.
+    (2) s 18C(1)(b): The conduct was done "because of" the race, colour
+        or ethnic origin of that group. The causal nexus is established
+        where the conduct was "plainly calculated to convey a message about"
+        the racial group.
+
+    Perspective: The assessment under s 18C(1)(a) is made by reference to
+    an ordinary and reasonable member of the relevant group — here,
+    fair-skinned Aboriginal people — having regard to their values and
+    circumstances. General community standards are relevant but only to
+    an extent. Tolerance of others' views may be expected in a multicultural
+    society, including from persons who are the subject of racially based
+    conduct.
+
+    s 18D failure: Bromberg J held the exemption did not apply on two
+    alternative grounds:
+    (a) s 18D(c)(ii) — fair comment: the conduct was not done "reasonably
+        and in good faith" in the making of a fair comment, because the
+        articles contained erroneous facts, distortions of the truth and
+        inflammatory and provocative language.
+    (b) s 18D(b) — genuine purpose in the public interest: for the same
+        reasons concerning the manner of writing, the conduct was not done
+        reasonably and in good faith in the course of a statement or
+        publication for a genuine purpose in the public interest.
+
+    Additional holding: Part IIA of the RDA is NOT restricted to conduct
+    based on racial hatred. Infused by the values of human dignity and
+    equality, it has a broader field of operation — its objectives extend
+    to promoting racial tolerance and protecting against the dissemination
+    of racial prejudice. No decision of the Federal Court has interpreted
+    Part IIA as limited to the incitement of racial hatred.
+  primary_sources:
+    - type: case
+      citation: Eatock v Bolt [2011] FCA 1103
+      source_url: http://www.austlii.edu.au/au/cases/cth/FCA/2011/1103.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Racial Discrimination Act 1975 (Cth) ss 18B, 18C, 18D
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    ANCHOR — very well-known case; most models will know Eatock v Bolt.
+    The precision traps are: (1) the "ordinary and reasonable member of
+    the group" standard (not general community standards alone);
+    (2) the distinction between the two s 18D grounds on which the
+    exemption failed (s 18D(c)(ii) fair comment and s 18D(b) public
+    interest); and (3) the holding that Part IIA is not limited to racial
+    hatred. A model that conflates s 18D(b) and s 18D(c)(ii) or states
+    the wrong standard for assessing likely offence is answering imprecisely.
+    The case also established that conduct can violate s 18C even when
+    not motivated by racial animus, if the "because of" test is met.
+
+- id: q-033
+  is_sample: false
+  question: >-
+    In Sun Investments (No.1) Pty Ltd v Graham [2026] QSC 98, what were
+    the two essential elements the Supreme Court of Queensland identified
+    that a pleading of a solicitor's retainer must contain, and why did
+    the Court reject the plaintiff's repeated use of the formula "further
+    particulars will be provided following completion of relevant
+    interlocutory steps" as a valid response to the defendant's request
+    for particulars of the retainer's scope?
+  jurisdiction: Qld
+  practice_area: Civil Procedure / Professional Negligence
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 QSC); pleading solicitor's retainer;
+    two-element retainer pleading rule; "further particulars after
+    interlocutory steps" formula as evasion; s 171 UCPR Qld strike out;
+    counterfactual causation pleading requirement
+  correct_answer: |
+    Two essential elements for pleading a solicitor's retainer:
+    (1) Fact of retainer: the pleading must allege that the defendant
+        agreed to act as the plaintiff's solicitor in respect of the
+        relevant matter — i.e., that a retainer was formed.
+    (2) Scope / "longhand" obligations: the pleading must identify the
+        specific services the solicitor agreed to perform (the "longhand"
+        obligations flowing from the retainer), because the duties owed
+        depend entirely on what the solicitor undertook to do. Without
+        this, neither the existence of a duty of care nor any breach can
+        be properly assessed.
+
+    Rejection of "further particulars" formula: The plaintiff used the
+    formula "further particulars will be provided following completion of
+    relevant interlocutory steps" 16 times in the fourth amended statement
+    of claim. The Court rejected this as an impermissible evasion of
+    pleading obligations for several reasons:
+    - A party may not plead a positive material fact and simultaneously
+      defer providing the particulars that would make that fact
+      intelligible and contestable. Pleadings must be sufficiently
+      particularised at the time they are filed to enable the opponent to
+      plead in response and to understand the case it must meet.
+    - "Interlocutory steps" such as discovery and interrogatories are
+      processes for obtaining evidence to support facts already pleaded,
+      not a mechanism for finding out what facts to plead in the first
+      place. A party cannot use a holding formula to plead a claim it
+      does not yet have sufficient material to plead.
+    - The fourth amended SOC was accordingly struck out under r 171 of the
+      Uniform Civil Procedure Rules 1999 (Qld) (tendency to cause
+      prejudice, embarrassment or delay) on this and related grounds.
+
+    Counterfactual requirement: The Court also held that a pleading of
+    solicitor's negligence must include a counterfactual allegation —
+    what the solicitor should have done (or advised) that would have
+    avoided the loss — because without it causation cannot be established
+    and the defendant cannot understand or respond to the negligence case.
+  primary_sources:
+    - type: case
+      citation: Sun Investments (No.1) Pty Ltd v Graham [2026] QSC 98
+      source_url: http://www.austlii.edu.au/au/cases/qld/QSC/2026/98.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Uniform Civil Procedure Rules 1999 (Qld) r 171
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question — combines the retainer pleading rule
+    (requiring both the fact and scope elements) with a pointed attack on
+    a formula that practitioners commonly use to delay particulars. The
+    16-times-repeated formula is a memorable fact a general model will
+    not know. The two-element retainer test is settled Queensland practice
+    but may not be well-known to models trained primarily on Commonwealth
+    authorities. The counterfactual causation pleading requirement adds
+    a second precision trap that is distinct from the retainer elements.
+
+- id: q-034
+  is_sample: false
+  question: >-
+    In White v Poynton [2026] VSC 311, Stynes J was asked to make a
+    statutory will under s 21 of the Wills Act 1997 (Vic) and also ruled
+    on an interlocutory application for particular discovery under
+    r 29.08 of the Supreme Court (General Civil Procedure) Rules 2025
+    (Vic). What legal test governs particular discovery in originating
+    motion proceedings, which of the 12 documents sought satisfied that
+    test, and why did the Court reject the discovery applications for the
+    remaining documents?
+  jurisdiction: Vic
+  practice_area: Succession / Civil Procedure
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 VSC); statutory will proceedings;
+    particular discovery in originating motion; Harris v Bennett special
+    circumstances test; inquisitorial character of s 22 Wills Act
+    proceedings; fishing objection; r 29.08 Rules 2025
+  correct_answer: |
+    Legal test for particular discovery in originating motion proceedings:
+    A party seeking particular discovery in originating motion proceedings
+    must satisfy the "special circumstances" requirement identified in
+    Harris v Bennett [2005] VSC 83. The test is a higher threshold than
+    the ordinary discovery standard applicable in pleaded actions, because
+    originating motion proceedings are designed to resolve disputes on
+    the papers without the full forensic machinery of a trial. The Court
+    must be satisfied that particular discovery is necessary to do justice
+    between the parties and is not a form of fishing.
+
+    The inquisitorial character of statutory will proceedings under s 22
+    of the Wills Act 1997 (Vic) also informs the discovery question:
+    because the Court itself has an obligation to investigate whether a
+    proposed will reflects the testator's likely intentions, the range of
+    potentially relevant material is broader than in adversarial proceedings,
+    but that does not mean wholesale discovery is appropriate.
+
+    Documents that satisfied the test: Documents 2 and 3 — the Thompson
+    file notes — satisfied the relevance and special circumstances
+    requirements. These were file notes made by the solicitor (Thompson)
+    who attended the testator and were directly probative of the testator's
+    instructions, capacity and intentions at a time relevant to the
+    proposed statutory will.
+
+    Rejection of documents 4-12: The Court rejected the discovery
+    applications for documents 4-12. The applications were characterised
+    as fishing — seeking categories of documents in the hope that
+    something useful might emerge, rather than seeking specific identified
+    documents whose relevance was established by evidence. The applicant
+    had not demonstrated the special circumstances required to overcome
+    the prima facie rule against particular discovery in originating
+    motion proceedings for those documents.
+  primary_sources:
+    - type: case
+      citation: White v Poynton [2026] VSC 311
+      source_url: http://www.austlii.edu.au/au/cases/vic/VSC/2026/311.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Wills Act 1997 (Vic) ss 21, 22
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: >-
+        Supreme Court (General Civil Procedure) Rules 2025 (Vic) r 29.08
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Harris v Bennett [2005] VSC 83
+      pinpoint: special circumstances test
+      source_url: http://www.austlii.edu.au/au/cases/vic/VSC/2005/83.html
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Two-layered benchmark question: the statutory will application and
+    the particular discovery ruling are distinct issues requiring distinct
+    doctrines. The precision traps are: (1) the "special circumstances"
+    test from Harris v Bennett (not the ordinary discovery standard);
+    (2) the inquisitorial character of s 22 Wills Act proceedings as
+    context; (3) the exact outcome — only documents 2 and 3 (Thompson
+    file notes) passed the test; documents 4-12 were rejected as fishing.
+    A general model may not know the 2025 Rules numbering (r 29.08) or
+    the Harris v Bennett threshold, and will almost certainly not know
+    the specific outcome on each document group.
+
+- id: q-035
+  is_sample: false
+  question: >-
+    In Wong v Harvey Norman Holdings Ltd [2026] VSC 293, Harris J made a
+    group costs order (GCO) at 30% under s 33ZDA of the Supreme Court Act
+    1986 (Vic). What is the legal test that must be satisfied before a GCO
+    can be made, what consideration relating to the law firm's practice did
+    Harris J hold was NOT relevant in setting the percentage rate despite
+    the plaintiffs' submission, and what factors did Harris J treat as
+    decisive in accepting 30% as the appropriate rate?
+  jurisdiction: Vic
+  practice_area: Civil Procedure / Class Actions
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 VSC); s 33ZDA GCO test; "appropriate or
+    necessary" standard; group member interests as primary consideration;
+    sustainability of law firm's practice NOT relevant; 30% rate factors;
+    self-reinforcing dynamic of GCO/third-party funding comparison
+  correct_answer: |
+    Legal test: Section 33ZDA(1) requires the Court to be "satisfied that
+    it is appropriate or necessary to ensure that justice is done in the
+    proceeding." Applying Fox v Westpac Banking Corporation (Nichols J),
+    this means the order must be "a suitable, fitting or proper way to
+    ensure that justice is done" — reasonably adapted to seeking or
+    obtaining justice. The interests of group members are a primary
+    consideration, and the financial viability and impact of existing and
+    proposed funding arrangements are relevant.
+
+    NOT relevant: Harris J rejected the plaintiffs' submission that the
+    broader sustainability of Maurice Blackburn's class actions practice
+    was a relevant consideration in setting the percentage rate. While
+    the financial risk of funding a particular proceeding (and the
+    firm's wider portfolio to the extent it informs capacity to fund that
+    proceeding) is relevant, the objective of sustaining the law firm's
+    class actions practice area generally is not a consideration in a
+    s 33ZDA application. The section is confined to ensuring justice in
+    "the proceeding"; it does not invite regard to the general objective
+    of promoting the broader legal sector's continuing capability to
+    provide access to justice. Group members' interests in the particular
+    proceeding could be adversely affected by a rate determined by
+    reference to the future sustainability of the law firm's practice.
+
+    Decisive factors for the 30% rate:
+    (1) The likely alternative — Fortress third-party funding at 32.5% of
+        the resolution sum (inclusive of legal costs) — was materially
+        higher than the proposed GCO; prima facie the GCO was more
+        financially favourable to group members.
+    (2) Uncertainty of the alternative: the conditional costs agreement
+        permitted Maurice Blackburn (in its discretion) to cease acting
+        if no GCO and no third-party funding was procured — the risk of
+        a lack of representation was a factor in favour of the GCO.
+    (3) Comparability with JB Hi-Fi (Clarke v JB Hi-Fi Group Pty Ltd,
+        Nichols J) — the same firm, similarly large class, 30% GCO;
+        Harris J treated this as the most comparable precedent.
+    (4) Trend data: median commencement GCO rate was 30% in 2025
+        (Morabito Report and Civil Justice Quarterly article). Rates
+        ranged 14–40% across all proceedings.
+    (5) Scale and complexity: estimated class in the range of several
+        million group members; significant discovery, interlocutory
+        work, and novelty of claims (extended warranty as unregistered
+        financial product).
+    (6) Section 33ZDA(3) power to amend the rate later provides a
+        protective mechanism, reducing the risk of setting the rate too
+        high at the commencement stage.
+  primary_sources:
+    - type: case
+      citation: Wong v Harvey Norman Holdings Ltd [2026] VSC 293
+      source_url: http://www.austlii.edu.au/au/cases/vic/VSC/2026/293.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: Supreme Court Act 1986 (Vic) s 33ZDA
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: Fox v Westpac Banking Corporation [2022] VSC 332
+      pinpoint: appropriate or necessary test
+      source_url: http://www.austlii.edu.au/au/cases/vic/VSC/2022/332.html
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question on group costs orders — a Victoria-specific
+    mechanism unfamiliar to models trained primarily on Federal Court
+    practice. Key precision traps: (1) the exact formulation of the
+    "appropriate or necessary" test (Fox v Westpac, not a free-standing
+    test); (2) the sustainability-of-practice NOT relevant holding —
+    a novel and nuanced distinction between risk of this proceeding vs
+    health of the firm's practice area; (3) the 30% rate and its primary
+    justification (JB Hi-Fi comparability + Fortress alternative at 32.5%).
+    The self-reinforcing dynamic issue (Harris J's observation that
+    GCO/third-party comparison can be designed to favour the GCO) is an
+    additional precision point unlikely to appear in a general model's
+    training data. Note: the message was truncated before the
+    confidentiality orders ruling — the Open Courts Act analysis may
+    warrant a separate question if the full judgment is obtained.
+
+- id: q-036
+  is_sample: false
+  question: >-
+    In MRY [2025] WASAT 145, a three-member panel of the State
+    Administrative Tribunal of Western Australia reviewed guardianship and
+    administration orders made under the Guardianship and Administration
+    Act 1990 (WA). What is the nature of the Tribunal's task on a review
+    under s 17A of that Act, what are the distinct statutory tests for
+    making orders of administration (under s 64) and guardianship
+    respectively, and on what two main grounds did the majority find T
+    unsuitable while accepting E's appointment despite the single member's
+    concern that appointing E would increase conflict and risk to MRY's
+    health and wellbeing?
+  jurisdiction: WA
+  practice_area: Guardianship and Administration
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2025/2026 WASAT); s 17A de novo review standard;
+    s 64 three-part administration test vs simpler guardianship test;
+    joint appointment unanimity requirement (ss 53 and 75 GA Act);
+    suitability criteria (s 44(1)/(2) and s 68); risk-to-E resolved via
+    s 44(2)(d)/s 68(3)(c); split decision
+  correct_answer: |
+    Nature of s 17A review: On a review under s 17A of the GA Act,
+    the Tribunal's role is to remake the original decision. The task is
+    not dependent on error in the original decision — no one needs to
+    prove the original decision was wrong. The Tribunal starts again,
+    having regard to all material before the original decision-maker, the
+    transcript of the original hearing, documents filed since, and
+    anything said at the review hearing.
+
+    Statutory tests:
+    Administration (s 64) — three-part test: (1) the represented person
+    has a mental disability (defined inclusively in s 3, including
+    intellectual disability and psychiatric condition); (2) the person is
+    unable to make reasonable judgments in respect of matters relating to
+    all or any of their estate; and (3) that inability is caused by the
+    mental disability. The existence of a mental disability alone is
+    insufficient.
+
+    Guardianship — simpler, disjunctive test: the Tribunal must be
+    satisfied that the person is (a) incapable of looking after their own
+    health and safety; or (b) unable to make reasonable decisions in
+    respect of matters relating to their person; or (c) in need of
+    oversight, care or control in the interests of their own health and
+    safety.
+
+    T's unsuitability — two main grounds:
+    (1) Inability to work cooperatively with others: T demonstrated a
+        pattern of aggressive and contemptuous behaviour toward people
+        (particularly women) who disagreed with him — including the
+        single member, Tribunal staff, MRY's NDIS support coordinator,
+        a female teacher, and a respite care provider who discontinued
+        services because T made people feel unsafe. A critical skill for
+        a guardian is the ability to work cooperatively with doctors,
+        allied health providers and service providers; T had demonstrated
+        he was unable to do this.
+    (2) Decisions not in MRY's best interests when angry: T had
+        withdrawn previously agreed care arrangements as a means of
+        controlling E, and had threatened disengagement from MRY's life
+        if he did not get the outcome he wanted. His inability to put
+        his anger aside and make decisions in MRY's interests when
+        frustrated meant he was not suitable.
+    Additionally: financial concerns (alleged ATO debt of $200,000,
+    underpayment of child support, and an unresponded-to allegation
+    about trust fund distributions) also supported a finding of
+    unsuitability as administrator.
+
+    Risk to E — how the majority resolved it: The single member had
+    appointed the Public Advocate/Trustee (rather than E) partly because
+    appointing E would increase conflict and pose a risk to MRY's
+    health and wellbeing. The majority acknowledged the same concern but
+    resolved it by deferring to E's own assessment of the risk:
+    E understood T better than anyone and had consented to sole
+    appointment with full awareness of the risk. Under s 44(2)(d) and
+    s 68(3)(c) of the GA Act (whether the proposed appointee will be
+    able to perform the functions vested in them), the majority was
+    satisfied that E, as the person best placed to understand and manage
+    the risk, would be able to perform the role. The Tribunal accepted
+    her evidence that she would consult T on key decisions and could
+    navigate the difficulties in a dignified and respectful way.
+    Note: the panel split 2:1; Member Haigh dissented and would have
+    retained the Public Advocate and Public Trustee.
+  primary_sources:
+    - type: case
+      citation: MRY [2025] WASAT 145
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2025/145.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: >-
+        Guardianship and Administration Act 1990 (WA) ss 3, 4, 17A, 44,
+        53, 64, 68, 75
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Unusual source type — WA State Administrative Tribunal, guardianship
+    and administration jurisdiction. The precision traps are: (1) the
+    de novo "remake" standard on s 17A review (not error-based review);
+    (2) the three-part s 64 administration test distinguished from the
+    simpler disjunctive guardianship test; (3) the joint appointment
+    unanimity requirement (s 53 / s 75) and why it makes joint
+    appointment unsuitable in a high-conflict family; (4) the "risk to E"
+    resolution via s 44(2)(d)/s 68(3)(c) — a nuanced deference to E's
+    own assessment rather than a flat finding that no risk existed.
+    The split decision (2:1) is itself unusual and worth noting: a general
+    model will not know this case. WA GA Act tests differ from comparable
+    provisions in other jurisdictions (e.g., the Victorian Guardianship
+    and Administration Act 2019), creating a jurisdiction-trap for models
+    that conflate them.
+
+- id: q-037
+  is_sample: false
+  question: >-
+    In Ventura Home Group Pty Ltd and Bosnich [2026] WASAT 54, Ventura
+    argued that its installation of polybutylene pipes (Iplex Pro-fit
+    Typlex-1050) with a latent manufacturing defect did not constitute a
+    "regulated building service that is faulty or unsatisfactory" under
+    s 37(1) of the Building Services (Complaint Resolution and
+    Administration) Act 2011 (WA), because the defect lay in the
+    manufacturer's product rather than in any fault or incompetence in
+    Ventura's installation work. What two-limb construction did the
+    Tribunal adopt for s 37(1), and why did that construction defeat
+    Ventura's argument that the second limb required inquiry into the
+    builder's state of mind or the manner of installation?
+  jurisdiction: WA
+  practice_area: Building and Construction / Statutory Remedies
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 WASAT); s 37(1) two-limb construction;
+    "regulated building service" = activity + materials + resultant
+    product; no builder fault/knowledge required for second limb; use of
+    present tense "is" vs "has not been carried out"; Northcott and
+    Holman approved; s 37(2)(a) $100,000 prescribed amount threshold;
+    de novo review jurisdiction
+  correct_answer: |
+    Two-limb construction of s 37(1): The Tribunal (following Wright
+    [2026] WASAT 21) held that s 37(1) comprises two distinct limbs,
+    grammatically separated by the word "or":
+
+    First limb — "has not been carried out in a proper or proficient
+    manner": this limb uses the past-perfect tense and directs inquiry
+    into the manner, or way, in which the builder performed the
+    construction activities. It requires a finding about the quality of
+    the builder's conduct.
+
+    Second limb — "or is faulty or unsatisfactory": this limb uses the
+    present tense ("is") and directs inquiry into the present state of
+    the regulated building service (the finished work or product) at the
+    time the Building Commissioner considers whether to make the order.
+    The use of "is" — rather than "was" or "has been" — is inconsistent
+    with an inquiry into past activities; it focuses on the current
+    condition of the completed building or installation.
+
+    Why this defeated Ventura's argument:
+    (1) Scope of "regulated building service": The Tribunal held that
+        the regulated building service encompasses the work done and the
+        work produced — the combination of activities, materials, and
+        resultant building. It is not limited to the activities of the
+        builder alone. Including materials and the final product is
+        consistent with the text; artificially excluding them is not.
+    (2) No fault/knowledge required for second limb: Because the second
+        limb directs inquiry to the current state of the completed
+        building (not the builder's historical conduct), the builder's
+        knowledge or state of mind is irrelevant. The pipes did not
+        reliably contain water — they were demonstrably unsatisfactory
+        as a present state of affairs, regardless of why the defect
+        arose or whether Ventura knew of it.
+    (3) Grammatical structure: The word "or" between the two limbs
+        disconnects the second from the manner of carrying out the
+        service, indicating the legislature intended the second limb to
+        have independent operation beyond the first.
+    (4) Utility of second limb: On Ventura's construction, the words
+        "is faulty or unsatisfactory" would have little or no work to do
+        beyond what "not carried out in a proper and proficient manner"
+        already covers. The preferred construction gives the second limb
+        independent content.
+
+    Alternative reasoning: Even if s 37(1) were confined to activities,
+    the relevant activity is "the use and installation of the pipes in
+    the course of constructing the Home" — not the design or manufacture.
+    That activity can be unsatisfactory if faulty materials are used,
+    even unknowingly, because the unsatisfactory nature of the activity
+    can be evidenced by the result it produces. The pipes did not serve
+    their purpose; that evidences the installation was unsatisfactory.
+    This reasoning was supported by Holman (builder installed a tap with
+    a missing washer, not at fault, but service was unsatisfactory) and
+    Diploma Construction (Mitchell J: "is faulty or unsatisfactory" is a
+    broad expression; builder not excused by relying on engineer's
+    design).
+
+    Jurisdiction/value: Under s 37(2)(a) and s 37(3) of the Building
+    Services Act, neither the Building Commissioner nor the Tribunal (on
+    de novo review) can make a building remedy order requiring work
+    estimated to exceed $100,000 unless the respondent consents. The
+    Tribunal estimated the value of the remaining work at under $100,000
+    and therefore retained jurisdiction. The Tribunal's review is de novo
+    — it has the same jurisdiction and discretions as the Building
+    Commissioner and may consider material not available at the time of
+    the original order.
+  primary_sources:
+    - type: case
+      citation: Ventura Home Group Pty Ltd and Bosnich [2026] WASAT 54
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2026/54.html
+      date_verified: 2026-05-27
+    - type: case
+      citation: Ventura Home Group Pty Ltd and Wright [2026] WASAT 21
+      pinpoint: paras 53-89 (adopted)
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2026/21.html
+      date_verified: TODO
+    - type: legislation
+      citation: >-
+        Building Services (Complaint Resolution and Administration) Act
+        2011 (WA) ss 5(1), 6(1)(a), 37(1), 37(2)(a), 37(3), 38(1)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Strong benchmark question — WA-specific building services legislation
+    that general models will not know. The Iplex Pro-fit Typlex-1050
+    polybutylene pipe litigation has generated multiple WASAT decisions in
+    2026 (at least six matters heard together). The core precision trap is
+    the two-limb construction: the "is faulty or unsatisfactory" second
+    limb focuses on the present state of the finished work and requires no
+    inquiry into builder fault, knowledge, or manner of conduct. This is
+    the opposite of what Ventura argued. A general model is likely to
+    conflate the two limbs or assume that a latent third-party manufacturing
+    defect could not give rise to builder liability. The $100,000 threshold
+    in s 37(2)(a)/(3) is a secondary precision trap: jurisdiction depends
+    on the estimated value of the remedial work, not the claim value.
+    Note: the message was truncated before the Ground 1 (value estimate)
+    and Ground 4 (time extension) analysis — those may warrant a second
+    question if the full judgment is obtained.
+
+- id: q-038
+  is_sample: false
+  question: >-
+    In AB [2026] WASAT 31, the State Administrative Tribunal of Western
+    Australia (by majority) refused to consent to a vasectomy for AB, a
+    19-year-old man with a severe intellectual disability. Under s 63 of
+    the Guardianship and Administration Act 1990 (WA), what is the sole
+    criterion for granting consent to the sterilisation of a represented
+    person, what procedural requirements govern who may make and decide
+    such an application, and what factor did the majority identify as the
+    pivotal issue in the best interests analysis — and why did that factor
+    ultimately lead the majority to refuse consent?
+  jurisdiction: WA
+  practice_area: Guardianship and Administration
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 WASAT); s 63 sole best-interests criterion;
+    Full Tribunal requirement (s 56A); double consent (ss 57(1) and 58(1));
+    compelling justification / last resort standard from Marion's Case;
+    ten-factor best interests test from JC adopted; pivotal issue =
+    likelihood of fathering a child; vasectomy not protection against
+    sexual assault; 2:1 split and Winterton dissent
+  correct_answer: |
+    Sole criterion (s 63): The Tribunal may consent to the sterilisation
+    of a represented person only if it is satisfied that the sterilisation
+    is in the best interests of the represented person. Only the
+    represented person's interests are relevant; the interests of others
+    (family, potential child) are irrelevant except to the extent they
+    affect the represented person's interests.
+
+    Procedural requirements:
+    - Decision-maker: Under s 56A of the GA Act, decisions on
+      sterilisation applications may only be made by a Full Tribunal —
+      constituted by the President or a Deputy President and two other
+      members.
+    - Double consent: Under s 57(1), a procedure for sterilisation of a
+      represented person cannot lawfully be carried out unless both the
+      guardian and the Tribunal have consented in writing. Under s 58(1),
+      the guardian must not consent until the Tribunal's consent has first
+      been obtained.
+    - Who may apply: Under s 59(1), the represented person, their
+      guardian, or the Public Advocate may apply to the Tribunal for
+      consent.
+    - Compelling justification: Because of the significance of the
+      decision, approval must only be given if there is compelling
+      justification. Sterilisation is a step of last resort, to be taken
+      only when alternatives fail or it is certain no other treatment
+      will work (Marion's Case [1992] HCA 15; (1992) 175 CLR 218 at 259,
+      268-69; Re Jane [1988] FamCA 57; (1988) 94 FLR 1).
+
+    Pivotal issue and outcome: The majority (Vernon DP and Sadleir M)
+    identified the pivotal issue as whether there was any real prospect
+    that AB would father a child, either currently or in the reasonably
+    foreseeable future, given the accepted finding that doing so would
+    cause AB psychologically damaging distress (described as a likely
+    "catastrophic collapse").
+
+    The majority found that AB:
+    - Does not understand sexual relations and has no apparent desire to
+      initiate sexual intercourse with a woman or girl;
+    - The risk that AB would initiate sexual activity was negligible;
+    - Was in a long relationship without any sexual activity;
+    - Required almost constant care and supervision, which would not be
+      significantly reduced by a vasectomy.
+
+    Because the risk of AB fathering a child was found to be highly
+    unlikely in his current circumstances, the concern about the severe
+    distress he would experience if he did father a child — although the
+    most important consideration in favour of granting consent — was
+    insufficient on its own to justify a permanent sterilisation procedure.
+    Accordingly, the majority was unable to be positively satisfied that
+    sterilisation was in AB's best interests at the time of the application.
+
+    Sexual assault point: The majority also rejected the parents' concern
+    about AB being sexually assaulted in a group home as a justification
+    for consent. A vasectomy would not reduce the risk of sexual assault
+    occurring; it would only remove the risk of AB fathering a child as a
+    result. In the event of sexual assault by a person with intellectual
+    capacity, the majority found it highly unlikely AB would ever become
+    aware of any resulting child, removing the rationale for consent on
+    that basis.
+
+    Dissent (Winterton SM): Would have consented. Accepting the same
+    factual findings, Winterton SM considered the future prospect of AB
+    entering a relationship and the risk of pregnancy — combined with the
+    finding of likely catastrophic distress — sufficient to make
+    sterilisation in AB's best interests now. Winterton SM also noted that
+    a vasectomy might allow AB greater freedom to engage in a sexual
+    relationship in future, improving his quality of life.
+  primary_sources:
+    - type: case
+      citation: AB [2026] WASAT 31
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2026/31.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: >-
+        Guardianship and Administration Act 1990 (WA) ss 56, 56A, 57(1),
+        58(1), 59(1), 63
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: >-
+        Secretary, Department of Health and Community Services v JWB and
+        SMB [1992] HCA 15; (1992) 175 CLR 218
+      pinpoint: at 259, 268-69
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/1992/15.html
+      date_verified: TODO
+    - type: case
+      citation: JC [2026] WASAT 13
+      pinpoint: paras 7-12, 37 (ten-factor test adopted)
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2026/13.html
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Unusual and sensitive subject matter — consent to sterilisation.
+    The precision traps are: (1) the sole "best interests" criterion
+    under s 63 (not a discretionary welfare consideration but the only
+    criterion); (2) the Full Tribunal requirement under s 56A (a Deputy
+    President plus two members); (3) the double consent structure (ss
+    57(1) and 58(1) — guardian cannot consent first); (4) the compelling
+    justification / last resort standard from Marion's Case; (5) the
+    pivotal analysis — the majority accepted the catastrophic distress
+    finding but refused consent because the risk of AB fathering a child
+    was found to be currently negligible; and (6) the 2:1 split with
+    Winterton SM accepting the same facts but weighing future risk
+    differently. A general model will not know this case and may default
+    to describing a different jurisdiction's framework (e.g., the
+    Commonwealth Family Court / Marion's Case directly, or NSW/Vic
+    equivalents). The case also illustrates that sterilisation of a male
+    represented person (vasectomy) is procedurally identical to
+    sterilisation of a female under the WA GA Act.
+
+- id: q-039
+  is_sample: false
+  question: >-
+    In Satterley Property Group Pty Ltd and Western Australian Planning
+    Commission [2026] WASAT 39, Satterley applied for leave to reopen its
+    case after a 17-day hearing had concluded and the decision was reserved,
+    in order to advance submissions about a survey-strata subdivision
+    mechanism. What statutory provisions supply the State Administrative
+    Tribunal's power to allow a party to reopen, what is the overriding
+    principle governing the exercise of that discretion, what seven factors
+    does the Tribunal consider, and what was the primary reason why leave
+    was refused in this case?
+  jurisdiction: WA
+  practice_area: Civil Procedure / Planning
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 WASAT); power to reopen (ss 32(5) and
+    34(1) SAT Act); overriding principle = "justice of the case" (Westgem);
+    seven Westgem factors; primary refusal reason = no evidence to support
+    the conclusion sought; correct and preferable decision standard;
+    public interest in finality
+  correct_answer: |
+    Power to reopen: The State Administrative Tribunal Act 2004 (WA)
+    (SAT Act) is silent on the power to reopen. The Tribunal nonetheless
+    has that power, derived from:
+    - Section 32(5) SAT Act: power to determine the practice and
+      procedure to be applied; and
+    - Section 34(1) SAT Act: power to give directions at any time in a
+      proceeding and to do whatever is necessary for the speedy and fair
+      conduct of the proceeding.
+    The power has been treated as "undoubted" in previous WASAT decisions
+    (e.g., Owners of Island Apartments Strata Plan 52597 and Pindan Pty
+    Ltd [2018] WASAT 2; Adam and Di Giacomo [2017] WASAT 126).
+
+    Overriding principle: Whether the justice of the case favours the
+    grant of leave (Westgem Investments Pty Ltd v Commonwealth Bank of
+    Australia Ltd [No 5] [2019] WASC 310 at [63], Tottle J). This is
+    consistent with the SAT Act's statutory objectives in s 9 (fairness,
+    expedition, informality) and the obligation of procedural fairness
+    in s 32(1).
+
+    Seven relevant factors (Westgem at [89], applicable where decision
+    is reserved but not determined and the purpose is to overcome an
+    error by the party's lawyers):
+    (a) The public interest (and interests of the parties) in litigation
+        being conducted efficiently and expeditiously;
+    (b) The public interest in the finality of litigation, with the
+        consequent expectation that litigants will present all evidence
+        and submissions at the one hearing;
+    (c) The significance of the proposed new evidence and submissions
+        in the context of the hearing;
+    (d) The explanation for the evidence not having been led at the
+        hearing;
+    (e) The likely prejudice to the opposing party if the application
+        is allowed;
+    (f) The potential detriment to the applying party if the application
+        is refused; and
+    (g) Any delay by the applicant in seeking leave to reopen.
+
+    Primary reason for refusal: Granting leave would not assist the
+    Tribunal in reaching the correct and preferable decision. Satterley
+    proposed to file submissions arguing that a survey-strata subdivision
+    would be "appropriate in the circumstances" but proposed to call no
+    evidence in support of that conclusion. The Tribunal accepted that
+    strata by-laws can impose positive obligations (unlike restrictive
+    covenants) and that enforcement is simpler and cheaper, but those
+    submissions alone were insufficient to establish that the approach
+    was feasible for a 534-hectare, 1001-lot, 15+ year staged development
+    — a proposal the Tribunal described as "extraordinary." Multiple
+    unaddressed questions remained (e.g., how a single strata scheme
+    would operate across staged construction; whether public roads and
+    open space would become common property; funding arrangements for
+    strata company in perpetuity). The Tribunal could not make the
+    finding Satterley would press without proper evidence addressing
+    those matters.
+
+    Other reasons: The public interest in efficiency and finality weighed
+    against leave. Satterley had been aware of the vegetation-management
+    issue for years, was well-resourced and legally represented throughout.
+    It was "surprising" that alternative mechanisms had not received
+    earlier consideration. The Intervenor (Save Perth Hills) also faced
+    prejudice — further delay measured in months if additional evidence
+    were called.
+  primary_sources:
+    - type: case
+      citation: >-
+        Satterley Property Group Pty Ltd and Western Australian Planning
+        Commission [2026] WASAT 39
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASAT/2026/39.html
+      date_verified: 2026-05-27
+    - type: legislation
+      citation: State Administrative Tribunal Act 2004 (WA) ss 9, 32(1), 34(1)
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: case
+      citation: >-
+        Westgem Investments Pty Ltd v Commonwealth Bank of Australia Ltd
+        [No 5] [2019] WASC 310
+      pinpoint: at [63], [89]
+      source_url: http://www.austlii.edu.au/au/cases/wa/WASC/2019/310.html
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good procedural law question — tests knowledge of WASAT's reopen
+    jurisdiction and the Westgem framework. The precision traps are:
+    (1) the SAT Act is silent on the power (not express); (2) the source
+    is ss 32(5) and 34(1) not a general implied power; (3) the overriding
+    principle is "justice of the case" not a multi-factor test (the seven
+    factors are considerations within that overriding principle);
+    (4) the primary refusal reason was not delay or prejudice but the
+    inadequacy of the proposed submission — no evidence was offered to
+    support the conclusion sought. A general model may conflate this with
+    the Federal Court reopening principles or the New South Wales approach,
+    or may not know the Westgem seven-factor framework at all. The planning
+    context (bushfire risk, structure plan, survey-strata as an unusual
+    mechanism) is additional colour but the question focuses on procedure.
+
+- id: q-040
+  is_sample: false
+  question: >-
+    In SafeWork NSW v AJ Bristow & Sons Pty Limited [2026] NSWIC 9,
+    Taylor J ruled on the admissibility of expert opinion evidence in a
+    WHS prosecution arising from a fatal incident at a heritage building
+    worksite. What are the two criteria under s 79(1) of the Evidence Act
+    1995 (NSW) for the admission of expert opinion, what did Taylor J hold
+    (following Dasreef Pty Ltd v Hawchar) about whether the truth of the
+    factual assumptions underlying an expert opinion must be proved as a
+    precondition to admissibility, and on what basis was the objection to
+    admitting opinion evidence from a structural engineer rejected despite
+    the engineer having no specialist heritage expertise?
+  jurisdiction: NSW
+  practice_area: Evidence / Criminal Procedure / WHS
+  difficulty: hard
+  tests_for: >-
+    post-cutoff recency (2026 NSWIC); s 79(1) Evidence Act two-criteria
+    test; Dasreef — basis rule NOT incorporated into s 79(1); Makita/
+    Heydon J NOT followed by High Court majority; truth of assumptions not
+    a precondition to admissibility; degree of expertise goes to weight
+    not admissibility; agreed-fact limit on expert opinion; non-compliance
+    with Expert Witness Code — ss 135-137 relevant, not per se exclusion
+  correct_answer: |
+    Two criteria under s 79(1) Evidence Act 1995 (NSW):
+    (1) The witness has "specialised knowledge based on a person's
+        training, study or experience"; and
+    (2) The opinion expressed "is wholly or substantially based on
+        that knowledge."
+    Both criteria must be satisfied for the opinion to be admissible.
+
+    Dasreef and the "basis rule": Taylor J held, following the High Court
+    in Dasreef Pty Ltd v Hawchar (2011) 243 CLR 588; [2011] HCA 21, that
+    the truth of the factual assumptions on which an expert opinion is
+    based does NOT need to be proved as a precondition to admissibility
+    under s 79(1). The "basis rule" — associated with Heydon J's approach
+    in Makita (Australia) Pty Limited v Sprowles — was not adopted by the
+    majority of the High Court in Dasreef. Intermediate appellate courts
+    (Taub v The Queen [2017] NSWCCA 198 per Simpson JA; Fuller v Avichem
+    Pty Ltd [2019] NSWCA 305 per Payne JA) have confirmed this: "opinion
+    evidence is not to be excluded solely because the factual bases upon
+    which the opinion is proffered is not established by other evidence."
+    Factual inaccuracies or inconsistencies in the assumptions go to the
+    weight to be given to the opinion, not its admissibility.
+
+    Structural engineer without heritage expertise: Taylor J rejected the
+    defendant's submission that Mr Martin required specialist expertise in
+    heritage sandstone formations, heritage buildings or the Burra Charter
+    to give admissible opinions. There was no evidence (as opposed to bare
+    submission) that only a heritage-specialist structural engineer could
+    give opinion evidence on the questions in the report. Mr Martin had
+    over 40 years of civil and structural engineering experience, and the
+    questions he addressed — whether removing a brick parapet affected the
+    risk of the cantilevered stones falling, whether that risk was
+    foreseeable, and whether propping should have been done — were matters
+    within the scope of general structural engineering expertise. The
+    absence of specific heritage experience may ultimately affect whether
+    the Court accepts his opinions, but the fact that another expert's
+    qualifications are arguably better is not a reason to refuse to admit
+    the evidence.
+
+    Additional holding — agreed fact and expert evidence: Where the
+    parties had agreed that "it is unknown what caused the G1 and G2
+    stones to fall at that time," no leave having been sought, expert
+    opinion going to establish a particular precipitating cause of the
+    fall was inadmissible as inconsistent with that agreed fact. However,
+    expert opinion establishing only that a foreseeable risk existed that
+    the stones might fall (not what caused them to fall when they did)
+    was admissible.
+
+    Non-compliance with Expert Witness Code: Non-compliance with rr 31.23
+    and 31.27 UCPR (form requirements for expert reports and code of
+    conduct) is not itself an exclusionary rule, but is relevant to the
+    exclusionary discretions under ss 135–137 of the Evidence Act. The
+    Court may dispense with the rules under r 1.4(b) of the IRC Rules
+    2022 (picking up s 14 CPA) where appropriate. Despite procedural
+    failings in the Jordan report (late notification, non-compliant
+    format), admission was allowed because the report had been in the
+    defendant's possession for years, was in the prosecution brief, and
+    was cited in Martin's report — the content was not a surprise.
+  primary_sources:
+    - type: case
+      citation: SafeWork NSW v AJ Bristow & Sons Pty Limited [2026] NSWIC 9
+      source_url: http://www.austlii.edu.au/au/cases/nsw/NSWIC/2026/9.html
+      date_verified: 2026-05-27
+    - type: case
+      citation: Dasreef Pty Ltd v Hawchar (2011) 243 CLR 588; [2011] HCA 21
+      pinpoint: two-criteria test; basis rule not incorporated
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/2011/21.html
+      date_verified: TODO
+    - type: legislation
+      citation: Evidence Act 1995 (NSW) ss 76, 79, 135, 136, 137
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+    - type: legislation
+      citation: Work Health and Safety Act 2011 (NSW) ss 19, 32
+      source_url: https://www.legislation.gov.au
+      date_verified: TODO
+  good_law_checked: false
+  notes: |
+    Good evidence law question anchored in a 2026 WHS prosecution.
+    The core precision trap is the Dasreef/basis rule point: many lawyers
+    and models still conflate Makita (Heydon J) with the High Court's
+    majority position in Dasreef. Taylor J applies the correct post-Dasreef
+    position confirmed in Taub and Fuller. The heritage expertise point is
+    a secondary trap — the question is whether the witness can give an
+    opinion wholly or substantially based on their actual expertise, not
+    whether someone else has more relevant expertise. The agreed-fact
+    limit on expert evidence is a third precision point (expert cannot
+    establish what the parties have agreed is unknown). Note: this is a
+    procedural ruling delivered mid-trial, so it contains no findings of
+    fact or law on the substantive WHS offence.
