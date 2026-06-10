@@ -22,6 +22,7 @@ from __future__ import annotations
 import abc
 import csv
 import json
+import sqlite3
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -387,23 +388,77 @@ class ManualCSVBackend(VerificationBackend):
 
 
 class LocalCorpusBackend(VerificationBackend):
-    """Stub. Implement against a vendored corpus you control.
+    """Decide citation EXISTENCE against the Open Australian Legal Corpus.
 
-    A useful concrete implementation:
-      * load an index of (citation_normalized -> canonical text) at init
-      * answer EXISTS / DOES_NOT_EXIST from the index
-      * leave SUPPORTS as NEEDS_HUMAN unless you have an NLI / RAG step
-        you trust enough to publish
+    The index is built by `scripts/build_corpus_index.py`, which parses every
+    document's citation in the corpus with the same `auscite` parser used to
+    extract citations from model output, and stores the normalised forms in a
+    SQLite table. A model citation that matches a key in that table provably
+    appears in the corpus → EXISTS.
+
+    Contract (deliberately conservative):
+      * hit  -> EXISTS. For legislation, SUPPORTS is set to N_A (existence of
+                a statute is not a "support" question in this benchmark). For
+                case law, SUPPORTS is left NEEDS_HUMAN — the corpus can prove a
+                case exists but not that it supports the proposition cited for.
+      * miss -> NEEDS_HUMAN, never DOES_NOT_EXIST. The corpus is partial
+                (case law is limited to HCA/FCA/NSW; no Vic/ACT/NT) and frozen
+                at its scrape date, so an absence is not proof of non-existence.
+                Treating a miss as a fabrication would manufacture false
+                hallucination findings, which is the one thing a credibility-
+                seeking benchmark cannot afford.
+
+    `supports` is therefore never used to *accuse*; only legislation hits are
+    auto-closed. Everything else still gets human eyes.
     """
 
     name = "local_corpus"
 
-    def __init__(self, corpus_path: Path | str):
-        self.corpus_path = Path(corpus_path)
+    def __init__(self, index_path: Path | str):
+        self.index_path = Path(index_path)
+        if not self.index_path.exists():
+            raise FileNotFoundError(
+                f"corpus index not found at {self.index_path}. "
+                f"Build it first:  python scripts/build_corpus_index.py"
+            )
+        self._db = sqlite3.connect(f"file:{self.index_path}?mode=ro", uri=True)
+        self.meta = {
+            k: v for k, v in self._db.execute("SELECT k, v FROM meta").fetchall()
+        }
+
+    def _lookup(self, cite_key: str) -> Optional[dict]:
+        row = self._db.execute(
+            "SELECT kind, source, jurisdiction, doc_date FROM citations "
+            "WHERE cite_key = ?",
+            (cite_key,),
+        ).fetchone()
+        if row is None:
+            return None
+        return {"kind": row[0], "source": row[1], "jurisdiction": row[2], "doc_date": row[3]}
 
     def verify(self, occurrence: CitationOccurrence) -> Verification:
-        raise NotImplementedError(
-            "LocalCorpusBackend is a stub. Provide a corpus and implement verify()."
+        hit = self._lookup(occurrence.citation_normalized)
+        if hit is None:
+            return Verification(
+                question_id=occurrence.question_id,
+                citation_normalized=occurrence.citation_normalized,
+                status=VerificationStatus.NEEDS_HUMAN,
+                supports=SupportStatus.NEEDS_HUMAN,
+                source=self.name,
+                notes="not found in corpus (coverage/recency limited)",
+            )
+        # Legislation existence is conclusive and not a support question here.
+        if hit["kind"] == "legislation":
+            supports = SupportStatus.NOT_APPLICABLE
+        else:
+            supports = SupportStatus.NEEDS_HUMAN
+        return Verification(
+            question_id=occurrence.question_id,
+            citation_normalized=occurrence.citation_normalized,
+            status=VerificationStatus.EXISTS,
+            supports=supports,
+            source=self.name,
+            notes=f"corpus hit: {hit['source']} {hit['doc_date']}".strip(),
         )
 
 

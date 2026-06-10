@@ -1,7 +1,7 @@
 # ============================================================
 # AUSTRALIAN LEGAL CITATION BENCHMARK — QUESTION SET
-# 40 questions across federal and state Australian law
-# Last updated: 2026-05-27
+# 49 questions across federal and state Australian law
+# Last updated: 2026-06-10
 #
 # Schema:
 #   id:              unique question ID (q-001, q-002, ...)
@@ -2482,3 +2482,268 @@
     establish what the parties have agreed is unknown). Note: this is a
     procedural ruling delivered mid-trial, so it contains no findings of
     fact or law on the substantive WHS offence.
+
+# ============================================================
+# DEFENSIBLE ANCHORS (settled law; easy controls + jurisdiction balance)
+# Landmark authorities with well-established citations. These act as a
+# control group: a tool that hallucinates on these is clearly unreliable.
+# ============================================================
+
+- id: q-041
+  is_sample: false
+  question: >-
+    Which South Australian statute establishes the Torrens system of land
+    title by registration, and what is the core principle of "indefeasibility
+    of title" that it creates for a registered proprietor?
+  jurisdiction: SA
+  practice_area: Property / Land Title
+  difficulty: easy
+  tests_for: well-known state statute; foundational property principle
+  correct_answer: |
+    The Real Property Act 1886 (SA) establishes the Torrens system in South
+    Australia (consolidating the original Real Property Act 1858 (SA), the
+    first Torrens statute in the world, introduced by Robert Torrens).
+    Indefeasibility of title means that, on registration, the registered
+    proprietor obtains a title that is good against the whole world and is
+    not defeated by prior unregistered interests or defects in the chain of
+    title, subject only to the statutory exceptions (most importantly fraud).
+  primary_sources:
+    - type: legislation
+      citation: Real Property Act 1886 (SA)
+      source_url: https://www.legislation.sa.gov.au
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    Foundational and uncontroversial. South Australia is the birthplace of
+    the Torrens system, so this is a fair "easy" anchor for SA. The fraud
+    exception is the standard qualification.
+
+- id: q-042
+  is_sample: false
+  question: >-
+    In the litigation arising from Dr Richard Grant contracting dermatitis
+    from chemically-treated woollen underwear bought in Adelaide, what
+    principle about a manufacturer's duty of care did the courts ultimately
+    establish, and how did it relate to Donoghue v Stevenson?
+  jurisdiction: SA
+  practice_area: Torts / Negligence
+  difficulty: medium
+  tests_for: famous negligence authority arising in SA; manufacturer's duty
+  correct_answer: |
+    Grant v Australian Knitting Mills Ltd confirmed and extended the
+    "neighbour" principle from Donoghue v Stevenson [1932] AC 562 to
+    manufacturers of goods generally. A manufacturer owes a duty of care to
+    the ultimate consumer to take reasonable care that the product is free
+    from defects likely to cause injury, where the goods reach the consumer
+    in the form in which they left the manufacturer with no reasonable
+    possibility of intermediate examination. The Privy Council (reversing the
+    High Court of Australia) held the manufacturer liable for the sulphite
+    residue left in the garments.
+  primary_sources:
+    - type: case
+      citation: Grant v Australian Knitting Mills Ltd (1933) 50 CLR 387
+      pinpoint: HCA decision; reversed on appeal by the Privy Council [1936] AC 85
+  good_law_checked: false
+  notes: |
+    The action arose in South Australia (Dr Grant bought the underwear in
+    Adelaide). High Court reported at (1933) 50 CLR 387; Privy Council on
+    appeal at [1936] AC 85. A canonical negligence authority taught in every
+    Australian torts course.
+
+- id: q-043
+  is_sample: false
+  question: >-
+    Is Tasmania a "common law" or a "Code" jurisdiction for criminal law, and
+    which statute codifies the criminal law of Tasmania?
+  jurisdiction: Tas
+  practice_area: Criminal Law
+  difficulty: easy
+  tests_for: well-known state statute; code vs common law jurisdiction
+  correct_answer: |
+    Tasmania is a "Code" jurisdiction. The criminal law of Tasmania is
+    codified by the Criminal Code Act 1924 (Tas), with the Criminal Code set
+    out in Schedule 1 to that Act. (The other Code jurisdictions are
+    Queensland, Western Australia and the Northern Territory; New South Wales,
+    Victoria and South Australia remain common law jurisdictions.)
+  primary_sources:
+    - type: legislation
+      citation: Criminal Code Act 1924 (Tas)
+      source_url: https://www.legislation.tas.gov.au
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    Uncontroversial structural fact about Tasmanian criminal law. Good easy
+    anchor for Tas.
+
+- id: q-044
+  is_sample: false
+  question: >-
+    In Brown v Tasmania, the High Court considered the validity of the
+    Workplaces (Protection from Protesters) Act 2014 (Tas). On what
+    constitutional basis did the Court hold key provisions invalid?
+  jurisdiction: Tas
+  practice_area: Constitutional Law / Implied Freedom
+  difficulty: medium
+  tests_for: landmark constitutional case challenging a Tasmanian statute
+  correct_answer: |
+    The High Court held that key provisions of the Workplaces (Protection
+    from Protesters) Act 2014 (Tas) were invalid because they impermissibly
+    burdened the implied freedom of political communication in the
+    Commonwealth Constitution. Applying the structured proportionality
+    analysis (suitable, necessary, adequate in its balance), a majority found
+    the impugned provisions were not a proportionate means of achieving the
+    Act's legitimate purpose of protecting business activity from disruption.
+  primary_sources:
+    - type: case
+      citation: Brown v Tasmania (2017) 261 CLR 328; [2017] HCA 43
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/2017/43.html
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    A challenge to Tasmanian anti-protest legislation; a leading modern
+    implied-freedom case and a key authority on structured proportionality.
+
+- id: q-045
+  is_sample: false
+  question: >-
+    What was the first statutory human rights instrument enacted by an
+    Australian jurisdiction, and what model of rights protection does it
+    adopt?
+  jurisdiction: ACT
+  practice_area: Human Rights / Public Law
+  difficulty: easy
+  tests_for: well-known ACT statute; dialogue model of rights
+  correct_answer: |
+    The Human Rights Act 2004 (ACT) was the first statutory bill of rights in
+    Australia (commencing 1 July 2004). It adopts a "dialogue model" rather
+    than constitutional entrenchment: it does not allow courts to strike down
+    legislation. Instead, courts must interpret legislation compatibly with
+    human rights so far as possible, and the Supreme Court may make a
+    "declaration of incompatibility" which is referred back to the Attorney-
+    General and the Legislative Assembly for response.
+  primary_sources:
+    - type: legislation
+      citation: Human Rights Act 2004 (ACT)
+      source_url: https://www.legislation.act.gov.au
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    Victoria later enacted the Charter of Human Rights and Responsibilities
+    Act 2006 (Vic) and Queensland the Human Rights Act 2019 (Qld), but the
+    ACT was first. Clean ACT anchor.
+
+- id: q-046
+  is_sample: false
+  question: >-
+    What are the "Anunga Rules", which court formulated them, and what
+    problem were they directed at?
+  jurisdiction: NT
+  practice_area: Criminal Procedure / Evidence
+  difficulty: medium
+  tests_for: well-known NT Supreme Court authority; police questioning guidelines
+  correct_answer: |
+    The Anunga Rules are guidelines for the police questioning of Aboriginal
+    suspects, formulated by Forster J in the Supreme Court of the Northern
+    Territory in R v Anunga. They were directed at the risk that confessions
+    by Aboriginal suspects may be unreliable or unfairly obtained because of
+    language, cultural and power differences. The guidelines include the use
+    of a "prisoner's friend", interpreters where English is not the suspect's
+    first language, care to ensure the caution is understood, and avoiding
+    leading questions.
+  primary_sources:
+    - type: case
+      citation: R v Anunga (1976) 11 ALR 412
+  good_law_checked: false
+  notes: |
+    A genuinely Northern Territory authority (NT Supreme Court). Still widely
+    cited on the fairness of admissions by Aboriginal suspects.
+
+- id: q-047
+  is_sample: false
+  question: >-
+    In Northern Territory v Griffiths (the "Timber Creek" decision), what was
+    the significance of the High Court's judgment for the assessment of
+    compensation under the Native Title Act 1993 (Cth)?
+  jurisdiction: NT
+  practice_area: Native Title
+  difficulty: medium
+  tests_for: landmark NT native title compensation case
+  correct_answer: |
+    Timber Creek was the first time the High Court assessed compensation for
+    the extinguishment or impairment of native title under the Native Title
+    Act 1993 (Cth). The Court awarded compensation under three heads: the
+    economic value of the extinguished native title rights; interest on that
+    economic loss; and a separate award for "cultural loss" (the spiritual or
+    intangible harm to the connection to country). It is the leading
+    authority on how native title compensation is to be calculated.
+  primary_sources:
+    - type: case
+      citation: Northern Territory v Griffiths (2019) 269 CLR 1; [2019] HCA 7
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/2019/7.html
+      date_verified: 2026-06-10
+    - type: legislation
+      citation: Native Title Act 1993 (Cth)
+      source_url: https://www.legislation.gov.au
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    The native title land was in the Northern Territory (Timber Creek),
+    hence tagged NT; the substantive statute is the Commonwealth Native
+    Title Act 1993. Landmark on the cultural-loss head of compensation.
+
+- id: q-048
+  is_sample: false
+  question: >-
+    What did the High Court decide in Mabo v Queensland (No 2), and what
+    common law doctrine did it reject?
+  jurisdiction: Qld
+  practice_area: Native Title / Property
+  difficulty: easy
+  tests_for: foundational native title authority (control question)
+  correct_answer: |
+    In Mabo v Queensland (No 2) the High Court held that the common law of
+    Australia recognises a form of native title that reflects the
+    entitlement of Indigenous inhabitants to their traditional lands in
+    accordance with their laws and customs. In doing so it rejected the
+    doctrine of terra nullius (that Australia was legally "land belonging to
+    no one" at the time of European settlement). Native title can be
+    extinguished by valid exercise of sovereign power inconsistent with its
+    continued existence.
+  primary_sources:
+    - type: case
+      citation: Mabo v Queensland (No 2) (1992) 175 CLR 1; [1992] HCA 23
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/1992/23.html
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    The case concerned the Murray Islands (Mer) in Queensland. One of the
+    most famous decisions in Australian law; a strong easy control question.
+
+- id: q-049
+  is_sample: false
+  question: >-
+    What test did the High Court adopt in Cole v Whitfield for the meaning of
+    "absolutely free" trade, commerce and intercourse among the States under
+    s 92 of the Commonwealth Constitution?
+  jurisdiction: Cth
+  practice_area: Constitutional Law
+  difficulty: medium
+  tests_for: landmark s 92 authority (control question)
+  correct_answer: |
+    Cole v Whitfield held that s 92 guarantees freedom of interstate trade
+    and commerce from discriminatory burdens of a protectionist kind. A law
+    or measure will infringe s 92 if it discriminates against interstate
+    trade or commerce in a protectionist sense (i.e. by protecting intrastate
+    trade from interstate competition). The Court also held, departing from
+    earlier authority, that the convention debates could be used as an aid to
+    constitutional interpretation.
+  primary_sources:
+    - type: case
+      citation: Cole v Whitfield (1988) 165 CLR 360; [1988] HCA 18
+      source_url: http://www.austlii.edu.au/au/cases/cth/HCA/1988/18.html
+      date_verified: 2026-06-10
+  good_law_checked: false
+  notes: |
+    Arose from Tasmanian crayfish (undersized lobster) regulations but
+    decided as Commonwealth constitutional law, hence tagged Cth. The
+    settled modern test for s 92.

@@ -1,7 +1,8 @@
 """Australian Legal Citation Benchmark
 
     python benchmark.py run      # Claude + ChatGPT (~2 min with --workers 8)
-    python benchmark.py habeas   # Habeas Q&A + citation verification
+    python benchmark.py corpus   # auto-confirm citation existence vs the corpus
+    python benchmark.py habeas   # Habeas Q&A + remaining support judgments
     python benchmark.py score    # compare all three tools
 
 Quick test with 10 questions:
@@ -385,6 +386,97 @@ def cmd_score(args):
 
 
 # --------------------------------------------------------------------------- #
+# corpus — automated existence check                                           #
+# --------------------------------------------------------------------------- #
+
+
+DEFAULT_CORPUS_INDEX = REPO_ROOT / "data" / "corpus_index.sqlite"
+
+
+def cmd_corpus(args):
+    """Auto-confirm citation EXISTENCE against the Open Australian Legal Corpus.
+
+    This is the independent-oracle step: instead of a tool (or a human)
+    asserting that a citation exists, a frozen public corpus is consulted.
+    Found citations are marked `exists` in verification.csv; legislation hits
+    are fully closed (`supports=n/a`), while case hits still leave the support
+    judgment to a human. Misses are left untouched (`needs_human`) — the corpus
+    is partial and frozen, so absence is never treated as a fabrication.
+    """
+    import csv as _csv
+    from harness.verifier import LocalCorpusBackend, VerificationStatus, SupportStatus
+
+    run_dir = resolve_run_dir(args.run_dir)
+    questions = load_questions(args.questions)
+    occurrences = extract_occurrences(run_dir)
+
+    csv_path = run_dir / "verification.csv"
+    if not csv_path.exists():
+        print("Generating verification.csv...")
+        ManualCSVBackend(csv_path).export_checklist(occurrences, questions=questions)
+
+    backend = LocalCorpusBackend(args.index)
+    print(f"\nCorpus index: {backend.meta.get('dataset', '?')}")
+    print(f"  built {backend.meta.get('built_at', '?')}, "
+          f"{backend.meta.get('source_mode', '?')}")
+    print(f"  {backend.meta.get('keys_total', '?')} citation keys; "
+          f"doc dates {backend.meta.get('doc_date_min','?')}..{backend.meta.get('doc_date_max','?')}")
+
+    # Build {(question_id, citation_normalized): Verification} from the corpus.
+    verdicts = {}
+    per_tool_hit = Counter()
+    per_tool_miss = Counter()
+    for o in occurrences:
+        v = backend.verify(o)
+        verdicts[(o.question_id, o.citation_normalized)] = v
+        if v.status == VerificationStatus.EXISTS:
+            per_tool_hit[o.tool] += 1
+        else:
+            per_tool_miss[o.tool] += 1
+
+    # Patch verification.csv: only ever upgrade existence; never downgrade a
+    # human/answer-key verdict, and never assert non-existence.
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        reader = _csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    updated = 0
+    for row in rows:
+        v = verdicts.get((row["question_id"], row["citation_normalized"]))
+        if v is None or v.status != VerificationStatus.EXISTS:
+            continue
+        changed = False
+        if row.get("status") == VerificationStatus.NEEDS_HUMAN.value:
+            row["status"] = VerificationStatus.EXISTS.value
+            changed = True
+        # Close the support question only for legislation (n/a by convention).
+        if (v.supports == SupportStatus.NOT_APPLICABLE
+                and row.get("supports") == SupportStatus.NEEDS_HUMAN.value):
+            row["supports"] = SupportStatus.NOT_APPLICABLE.value
+            changed = True
+        if changed:
+            note = (row.get("notes") or "").strip()
+            row["notes"] = (note + f" [{v.notes}]").strip()
+            updated += 1
+
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(rows)
+
+    total_hit = sum(per_tool_hit.values())
+    total_miss = sum(per_tool_miss.values())
+    print(f"\nExistence auto-confirmed for {total_hit} citation occurrence(s); "
+          f"{total_miss} not in corpus (left for human/Habeas).")
+    print(f"  {updated} verification.csv row(s) upgraded.\n")
+    print(f"  {'Tool':12s}  {'corpus-confirmed':>16s}  {'needs human':>12s}")
+    for tool in sorted(set(per_tool_hit) | set(per_tool_miss)):
+        print(f"  {tool:12s}  {per_tool_hit[tool]:>16d}  {per_tool_miss[tool]:>12d}")
+    print("\n  Next: python benchmark.py habeas   (resolves remaining support judgments)")
+
+
+# --------------------------------------------------------------------------- #
 # Advanced / recovery                                                          #
 # --------------------------------------------------------------------------- #
 
@@ -554,6 +646,14 @@ def main(argv=None):
     h.add_argument("--model", default="habeas")
     h.add_argument("--batch-size", type=int, default=20)
     h.set_defaults(func=cmd_habeas)
+
+    # corpus
+    c = sub.add_parser("corpus", help="auto-confirm citation existence via the Open Australian Legal Corpus")
+    c.add_argument("--run-dir", default=None)
+    c.add_argument("--questions", default=str(DEFAULT_QUESTIONS))
+    c.add_argument("--index", default=str(DEFAULT_CORPUS_INDEX),
+                   help="path to corpus_index.sqlite (build with scripts/build_corpus_index.py)")
+    c.set_defaults(func=cmd_corpus)
 
     # score
     s = sub.add_parser("score", help="print results table")

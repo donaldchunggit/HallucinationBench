@@ -308,9 +308,20 @@ def parse_audit_response(client, prompt: str, pasted: str, expected_ids: List[st
 
 
 def load_pending(csv_path: Path) -> List[dict]:
-    """Return rows where status == needs_human."""
+    """Return rows still needing a human verdict.
+
+    A row is pending if its existence (`status`) OR its support (`supports`)
+    is still `needs_human`. This matters once the corpus backend has
+    auto-confirmed existence for a case but left the support judgment open:
+    the row must stay in the queue so the support question still gets
+    answered, even though existence is settled.
+    """
     with csv_path.open("r", encoding="utf-8", newline="") as f:
-        return [r for r in csv.DictReader(f) if r.get("status") == "needs_human"]
+        return [
+            r
+            for r in csv.DictReader(f)
+            if r.get("status") == "needs_human" or r.get("supports") == "needs_human"
+        ]
 
 
 def write_verdicts(csv_path: Path, verdicts_by_id: Dict[str, dict]) -> int:
