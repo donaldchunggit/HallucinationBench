@@ -69,8 +69,10 @@ Tool       Model              Resp  Cites  Halluc%  Pinpt%  Recall%  Need-hum
 ---------  -----------------  ----  -----  -------  ------  -------  --------
 anthropic  claude-opus-4-7    40    135      3.7%    13.3%   30.2%   0
 habeas     habeas             40    128      1.7%    38.3%   44.2%   0
-openai     gpt-4o-2024-08-06  40     97      1.1%    32.0%   43.5%   0
+openai     gpt-4o             40     97      1.1%    32.0%   43.5%   0
 ```
+
+> Sample run on 40 questions (n=1 per question). See `Honest limitations` section for caveats.
 
 ## Repository layout
 
