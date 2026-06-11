@@ -13,6 +13,10 @@ env/
 # Benchmark run output
 results/runs/
 
+# Local corpus index (large; rebuild with scripts/build_corpus_index.py)
+data/corpus_index.sqlite
+data/_corpus_*.sqlite
+
 # Claude Code local settings
 .claude/
 

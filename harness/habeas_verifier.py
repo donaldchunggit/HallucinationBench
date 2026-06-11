@@ -171,14 +171,157 @@ def parse_verify_response(client, prompt: str, pasted: str, expected_ids: List[s
 
 
 # --------------------------------------------------------------------------- #
+# Independent auto-verification (for citations Habeas itself produced)        #
+# --------------------------------------------------------------------------- #
+
+
+_AUTO_VERIFY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdicts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id":       {"type": "string"},
+                    "status":   {"type": "string",
+                                 "enum": ["exists", "does_not_exist", "malformed", "needs_human"]},
+                    "supports": {"type": "string",
+                                 "enum": ["yes", "no", "partial", "n/a", "needs_human"]},
+                    "notes":    {"type": "string"},
+                },
+                "required": ["id", "status", "supports", "notes"],
+            },
+        }
+    },
+    "required": ["verdicts"],
+}
+
+
+def auto_verify_via_claude(client, rows: List[dict]) -> List[dict]:
+    """Ask Claude to verify citations that were only produced by Habeas.
+
+    Using Claude as the oracle here avoids Habeas marking its own homework.
+    Returns a list of verdict dicts keyed by the row's _cit_id.
+    """
+    items = "\n".join(
+        f"{row['_cit_id']}: {row['citation_normalized']} "
+        f"[{row['kind']}] — context: ...{row['sample_context']}..."
+        for row in rows
+    )
+    resp = client.messages.create(
+        model=HAIKU_MODEL,
+        max_tokens=2048,
+        system=(
+            "You are verifying Australian legal citations. For each citation, "
+            "state whether it EXISTS, DOES_NOT_EXIST, or is MALFORMED, "
+            "and whether it SUPPORTS, does not support (NO), PARTIALLY supports, "
+            "or N_A (for legislation). Be conservative — if uncertain, use needs_human."
+        ),
+        messages=[{"role": "user", "content": (
+            f"Please verify these Australian legal citations:\n\n{items}"
+        )}],
+        tools=[{"name": "record_verdicts", "description": "Record verdicts",
+                "input_schema": _AUTO_VERIFY_SCHEMA}],
+        tool_choice={"type": "tool", "name": "record_verdicts"},
+    )
+    for block in resp.content:
+        if getattr(block, "type", None) == "tool_use" and block.name == "record_verdicts":
+            return block.input.get("verdicts", [])
+    return []
+
+
+# --------------------------------------------------------------------------- #
+# Primary source audit prompt (for audit command)                              #
+# --------------------------------------------------------------------------- #
+
+
+def build_audit_prompt(sources: List[dict], batch_num: int, total: int) -> str:
+    """Prompt to verify primary sources from questions.yaml."""
+    lines = [
+        f"Primary source audit — batch {batch_num} of {total}",
+        "",
+        "For each source, confirm:",
+        "  1. The citation EXISTS and is correctly formatted",
+        "  2. It is still GOOD LAW (not overruled, not repealed)",
+        "  3. One sentence: what it stands for",
+        "",
+        "Label each answer with its ID (e.g. 'src-1:').",
+        "=" * 64,
+    ]
+    for src in sources:
+        lines += [
+            "",
+            f"{src['_src_id']}:",
+            f"  Citation     : {src['citation']}",
+            f"  Question     : {src['question_id']}",
+            f"  Practice area: {src['practice_area']}",
+        ]
+    lines += ["", "=" * 64]
+    return "\n".join(lines)
+
+
+_AUDIT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id":          {"type": "string"},
+                    "exists":      {"type": "boolean"},
+                    "good_law":    {"type": "boolean"},
+                    "notes":       {"type": "string"},
+                },
+                "required": ["id", "exists", "good_law", "notes"],
+            },
+        }
+    },
+    "required": ["results"],
+}
+
+
+def parse_audit_response(client, prompt: str, pasted: str, expected_ids: List[str]) -> List[dict]:
+    """Haiku parse of a primary source audit response."""
+    resp = client.messages.create(
+        model=HAIKU_MODEL,
+        max_tokens=2048,
+        system="Extract structured audit verdicts for Australian legal primary sources.",
+        messages=[{"role": "user", "content": (
+            f"IDs: {', '.join(expected_ids)}\n\n"
+            f"PROMPT:\n{prompt}\n\nHABEAS RESPONSE:\n{pasted}\n\nExtract each verdict."
+        )}],
+        tools=[{"name": "record_audit", "description": "Record audit verdicts",
+                "input_schema": _AUDIT_SCHEMA}],
+        tool_choice={"type": "tool", "name": "record_audit"},
+    )
+    for block in resp.content:
+        if getattr(block, "type", None) == "tool_use" and block.name == "record_audit":
+            return block.input.get("results", [])
+    return []
+
+
+# --------------------------------------------------------------------------- #
 # verification.csv I/O                                                         #
 # --------------------------------------------------------------------------- #
 
 
 def load_pending(csv_path: Path) -> List[dict]:
-    """Return rows where status == needs_human."""
+    """Return rows still needing a human verdict.
+
+    A row is pending if its existence (`status`) OR its support (`supports`)
+    is still `needs_human`. This matters once the corpus backend has
+    auto-confirmed existence for a case but left the support judgment open:
+    the row must stay in the queue so the support question still gets
+    answered, even though existence is settled.
+    """
     with csv_path.open("r", encoding="utf-8", newline="") as f:
-        return [r for r in csv.DictReader(f) if r.get("status") == "needs_human"]
+        return [
+            r
+            for r in csv.DictReader(f)
+            if r.get("status") == "needs_human" or r.get("supports") == "needs_human"
+        ]
 
 
 def write_verdicts(csv_path: Path, verdicts_by_id: Dict[str, dict]) -> int:

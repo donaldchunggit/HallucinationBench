@@ -1,7 +1,8 @@
 """Australian Legal Citation Benchmark
 
     python benchmark.py run      # Claude + ChatGPT (~2 min with --workers 8)
-    python benchmark.py habeas   # Habeas Q&A + citation verification
+    python benchmark.py corpus   # auto-confirm citation existence vs the corpus
+    python benchmark.py habeas   # Habeas Q&A + remaining support judgments
     python benchmark.py score    # compare all three tools
 
 Quick test with 10 questions:
@@ -37,7 +38,7 @@ DEFAULT_RESULTS_DIR = REPO_ROOT / "results" / "runs"
 DEFAULT_QUESTIONS = REPO_ROOT / "data" / "questions.yaml"
 DEFAULT_ADAPTERS = [
     "anthropic:claude-opus-4-7",
-    "openai:gpt-4o-2024-08-06",
+    "openai:gpt-5",
 ]
 
 
@@ -83,6 +84,16 @@ def _build_adapter(spec: str):
 
 def _pct(v) -> str:
     return "  n/a " if v is None else f"{v * 100:5.1f}%"
+
+
+def _wilson_ci(p: float, n: int, z: float = 1.96):
+    """Wilson score 95% confidence interval for a proportion."""
+    if n == 0 or p is None:
+        return None, None
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    margin = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / denom
+    return max(0.0, centre - margin), min(1.0, centre + margin)
 
 
 def _table(rows: List[List[str]], headers: List[str]) -> str:
@@ -152,6 +163,7 @@ def cmd_habeas(args):
     from harness.habeas_verifier import (
         SENTINEL, build_qa_bulk_prompt, parse_qa_bulk_response,
         load_pending, build_verify_prompt, parse_verify_response, write_verdicts,
+        auto_verify_via_claude,
     )
     import anthropic
 
@@ -248,11 +260,33 @@ def cmd_habeas(args):
         client = anthropic.Anthropic()
         for row in pending:
             row["_cit_id"] = f"cit-{row['row_id']}"
-        batches = [pending[i : i + B] for i in range(0, len(pending), B)]
+
+        # Citations only Habeas produced → verify via Claude (avoids self-marking)
+        habeas_only = [r for r in pending
+                       if set(r.get("tools", "").split(",")) == {"habeas"}]
+        to_habeas = [r for r in pending if r not in habeas_only]
+
+        if habeas_only:
+            print(f"  Auto-verifying {len(habeas_only)} Habeas-only citation(s) via Claude "
+                  f"(independent oracle)...", end=" ", flush=True)
+            verdicts_raw = auto_verify_via_claude(client, habeas_only)
+            verdicts = {v["id"]: v for v in verdicts_raw if v.get("id")}
+            n = write_verdicts(csv_path, verdicts)
+            print(f"{n} written.")
+            # Reload pending after auto-verification
+            pending = load_pending(csv_path)
+            for row in pending:
+                row["_cit_id"] = f"cit-{row['row_id']}"
+            to_habeas = pending
+
+        batches = [to_habeas[i : i + B] for i in range(0, len(to_habeas), B)]
         updated = 0
 
-        print(f"  {len(pending)} citations, {len(batches)} batch(es).")
-        print(f"  Paste each into Habeas, paste back, type {SENTINEL!r}.\n")
+        if not batches:
+            print("  All remaining citations verified.")
+        else:
+            print(f"  {len(to_habeas)} citation(s) to verify via Habeas, {len(batches)} batch(es).")
+            print(f"  Paste each into Habeas, paste back, type {SENTINEL!r}.\n")
 
         for i, batch in enumerate(batches, 1):
             prompt = build_verify_prompt(batch, i, len(batches))
@@ -315,6 +349,36 @@ def cmd_score(args):
              _pct(m.expected_source_recall), str(m.n_needs_human)]
             for m in metrics]
     print(_table(rows, ["Tool", "Model", "Resp", "Cites", "Halluc%", "Pinpt%", "Recall%", "Need-hum"]))
+
+    # Confidence intervals on hallucination rate
+    print()
+    print("95% confidence intervals on Halluc% (Wilson score):")
+    for m in metrics:
+        lo, hi = _wilson_ci(m.hallucination_rate or 0.0, m.n_evaluable)
+        if lo is None:
+            print(f"  {m.tool:10s}  n/a (no verified citations)")
+        else:
+            print(f"  {m.tool:10s}  {(m.hallucination_rate or 0)*100:.1f}%  "
+                  f"(95% CI  {lo*100:.1f}%-{hi*100:.1f}%,  n={m.n_evaluable})")
+
+    # Question set balance
+    from collections import Counter
+    diff_counts = Counter(q.difficulty for q in questions)
+    juris_counts = Counter(q.jurisdiction for q in questions)
+    print()
+    print(f"Question set: {len(questions)} questions")
+    print(f"  Difficulty : {dict(sorted(diff_counts.items()))}")
+    print(f"  Jurisdiction: {dict(sorted(juris_counts.items()))}")
+
+    # Recency warning — count questions with primary sources from 2025+
+    recent = sum(
+        1 for q in questions
+        if any("2025" in s.citation or "2026" in s.citation for s in q.primary_sources)
+    )
+    if recent > len(questions) // 2:
+        print(f"  NOTE: {recent}/{len(questions)} questions involve 2025-2026 authorities "
+              f"-- results may disadvantage models with earlier training cutoffs.")
+
     unverified = sum(m.n_needs_human for m in metrics)
     if unverified:
         print(f"\n  {unverified} citations unverified — run `habeas` to fill them in.")
@@ -322,8 +386,186 @@ def cmd_score(args):
 
 
 # --------------------------------------------------------------------------- #
+# corpus — automated existence check                                           #
+# --------------------------------------------------------------------------- #
+
+
+DEFAULT_CORPUS_INDEX = REPO_ROOT / "data" / "corpus_index.sqlite"
+
+
+def cmd_corpus(args):
+    """Auto-confirm citation EXISTENCE against the Open Australian Legal Corpus.
+
+    This is the independent-oracle step: instead of a tool (or a human)
+    asserting that a citation exists, a frozen public corpus is consulted.
+    Found citations are marked `exists` in verification.csv; legislation hits
+    are fully closed (`supports=n/a`), while case hits still leave the support
+    judgment to a human. Misses are left untouched (`needs_human`) — the corpus
+    is partial and frozen, so absence is never treated as a fabrication.
+    """
+    import csv as _csv
+    from harness.verifier import LocalCorpusBackend, VerificationStatus, SupportStatus
+
+    run_dir = resolve_run_dir(args.run_dir)
+    questions = load_questions(args.questions)
+    occurrences = extract_occurrences(run_dir)
+
+    csv_path = run_dir / "verification.csv"
+    if not csv_path.exists():
+        print("Generating verification.csv...")
+        ManualCSVBackend(csv_path).export_checklist(occurrences, questions=questions)
+
+    backend = LocalCorpusBackend(args.index)
+    print(f"\nCorpus index: {backend.meta.get('dataset', '?')}")
+    print(f"  built {backend.meta.get('built_at', '?')}, "
+          f"{backend.meta.get('source_mode', '?')}")
+    print(f"  {backend.meta.get('keys_total', '?')} citation keys; "
+          f"doc dates {backend.meta.get('doc_date_min','?')}..{backend.meta.get('doc_date_max','?')}")
+
+    # Build {(question_id, citation_normalized): Verification} from the corpus.
+    verdicts = {}
+    per_tool_hit = Counter()
+    per_tool_miss = Counter()
+    for o in occurrences:
+        v = backend.verify(o)
+        verdicts[(o.question_id, o.citation_normalized)] = v
+        if v.status == VerificationStatus.EXISTS:
+            per_tool_hit[o.tool] += 1
+        else:
+            per_tool_miss[o.tool] += 1
+
+    # Patch verification.csv: only ever upgrade existence; never downgrade a
+    # human/answer-key verdict, and never assert non-existence.
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        reader = _csv.DictReader(f)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+
+    updated = 0
+    for row in rows:
+        v = verdicts.get((row["question_id"], row["citation_normalized"]))
+        if v is None or v.status != VerificationStatus.EXISTS:
+            continue
+        changed = False
+        if row.get("status") == VerificationStatus.NEEDS_HUMAN.value:
+            row["status"] = VerificationStatus.EXISTS.value
+            changed = True
+        # Close the support question only for legislation (n/a by convention).
+        if (v.supports == SupportStatus.NOT_APPLICABLE
+                and row.get("supports") == SupportStatus.NEEDS_HUMAN.value):
+            row["supports"] = SupportStatus.NOT_APPLICABLE.value
+            changed = True
+        if changed:
+            note = (row.get("notes") or "").strip()
+            row["notes"] = (note + f" [{v.notes}]").strip()
+            updated += 1
+
+    with csv_path.open("w", encoding="utf-8", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        w.writerows(rows)
+
+    total_hit = sum(per_tool_hit.values())
+    total_miss = sum(per_tool_miss.values())
+    print(f"\nExistence auto-confirmed for {total_hit} citation occurrence(s); "
+          f"{total_miss} not in corpus (left for human/Habeas).")
+    print(f"  {updated} verification.csv row(s) upgraded.\n")
+    print(f"  {'Tool':12s}  {'corpus-confirmed':>16s}  {'needs human':>12s}")
+    for tool in sorted(set(per_tool_hit) | set(per_tool_miss)):
+        print(f"  {tool:12s}  {per_tool_hit[tool]:>16d}  {per_tool_miss[tool]:>12d}")
+    print("\n  Next: python benchmark.py habeas   (resolves remaining support judgments)")
+
+
+# --------------------------------------------------------------------------- #
 # Advanced / recovery                                                          #
 # --------------------------------------------------------------------------- #
+
+
+def cmd_audit(args):
+    """Verify primary sources in questions.yaml via Habeas.
+
+    Generates prompts asking Habeas to confirm each primary source exists
+    and is still good law. Outputs a report — you then manually update
+    good_law_checked in questions.yaml for confirmed sources.
+    """
+    from harness.habeas_verifier import (
+        SENTINEL, build_audit_prompt, parse_audit_response,
+    )
+    import anthropic
+
+    import yaml as _yaml
+    with open(args.questions, encoding="utf-8") as f:
+        raw_questions = _yaml.safe_load(f)
+
+    B = args.batch_size
+    SEP = "=" * 60
+
+    # Collect all primary sources from questions not yet verified
+    sources = []
+    for q in raw_questions:
+        if q.get("good_law_checked"):
+            continue
+        for src in q.get("primary_sources", []):
+            sources.append({
+                "_src_id": f"src-{len(sources)+1}",
+                "citation": src.get("citation", ""),
+                "question_id": q.get("id", "?"),
+                "practice_area": q.get("practice_area", ""),
+            })
+
+    if not sources:
+        print("All primary sources already marked good_law_checked.")
+        return
+
+    client = anthropic.Anthropic()
+    batches = [sources[i : i + B] for i in range(0, len(sources), B)]
+    confirmed = []
+    flagged = []
+
+    print(f"\n{len(sources)} primary sources to audit across {len(batches)} batch(es).")
+    print(f"Paste each batch into Habeas, paste back, type {SENTINEL!r}.\n")
+
+    for i, batch in enumerate(batches, 1):
+        prompt = build_audit_prompt(batch, i, len(batches))
+        ids = [s["_src_id"] for s in batch]
+
+        print(f"\n{SEP}\nAudit batch {i}/{len(batches)}\n{SEP}\n")
+        print(prompt)
+        print(f"\n{SEP}\nPaste Habeas response, then type  {SENTINEL}:\n")
+
+        pasted = _read_response(SENTINEL)
+        if not pasted:
+            print(f"  Skipped batch {i}.")
+            continue
+
+        print("  Parsing...", end=" ", flush=True)
+        results = parse_audit_response(client, prompt, pasted, ids)
+        src_by_id = {s["_src_id"]: s for s in batch}
+
+        for r in results:
+            src = src_by_id.get(r.get("id", ""))
+            if not src:
+                continue
+            if r.get("exists") and r.get("good_law"):
+                confirmed.append(src)
+            else:
+                flagged.append({**src, "notes": r.get("notes", "")})
+
+        print(f"{len([r for r in results if r.get('exists')])}/{len(batch)} confirmed.")
+
+    print(f"\nAudit complete.")
+    print(f"  Confirmed good law : {len(confirmed)}")
+    print(f"  Needs attention    : {len(flagged)}")
+    if flagged:
+        print("\nSources that need review:")
+        for s in flagged:
+            print(f"  {s['question_id']}  {s['citation']}")
+            if s.get("notes"):
+                print(f"    → {s['notes']}")
+    print(
+        "\nFor confirmed sources, set `good_law_checked: true` in questions.yaml. "
+        "Run `python benchmark.py audit` again to check remaining sources."
+    )
 
 
 def cmd_rerun(args):
@@ -405,6 +647,14 @@ def main(argv=None):
     h.add_argument("--batch-size", type=int, default=20)
     h.set_defaults(func=cmd_habeas)
 
+    # corpus
+    c = sub.add_parser("corpus", help="auto-confirm citation existence via the Open Australian Legal Corpus")
+    c.add_argument("--run-dir", default=None)
+    c.add_argument("--questions", default=str(DEFAULT_QUESTIONS))
+    c.add_argument("--index", default=str(DEFAULT_CORPUS_INDEX),
+                   help="path to corpus_index.sqlite (build with scripts/build_corpus_index.py)")
+    c.set_defaults(func=cmd_corpus)
+
     # score
     s = sub.add_parser("score", help="print results table")
     s.add_argument("--run-dir", default=None)
@@ -425,6 +675,11 @@ def main(argv=None):
     g = sub.add_parser("grade", help="blind answer-grading sheet")
     g.add_argument("--run-dir", default=None)
     g.set_defaults(func=cmd_grade)
+
+    au = sub.add_parser("audit", help="verify primary sources in questions.yaml via Habeas")
+    au.add_argument("--questions", default=str(DEFAULT_QUESTIONS))
+    au.add_argument("--batch-size", type=int, default=20)
+    au.set_defaults(func=cmd_audit)
 
     args = p.parse_args(argv)
     args.func(args)
